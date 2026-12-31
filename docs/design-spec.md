@@ -238,7 +238,7 @@ The row grows in place and shows:
 - If the event has been removed from the calendar, the button goes back to "Spara i kalender".
 - If the app has no access to the calendar, the open row says so below the buttons: "Appen har inte tillgång till din kalender. Du kan ändra det i telefonens inställningar." A link, "Öppna inställningar", goes there. The message shows when the user tries to save, never before.
 
-Added in phase 5, for Jesse to approve:
+Added in phase 5, approved by Jesse on 31 December 2026:
 
 - Events are saved as whole days. On an iPhone they go in the default calendar. On Android they go in the first visible main calendar that can be changed, or else the first one that can.
 - An iPhone can't open its calendar app on a single event, so there "Visa i kalender" opens the event's first day.
@@ -307,7 +307,7 @@ Tapping a month opens its events right below it, using the same rows as in Komma
 - With a filter on, it says "Inget i den kategorin i juli."
 - Changing year closes all months.
 
-Added in phase 6, for Jesse to approve:
+Added in phase 6, approved by Jesse on 31 December 2026:
 
 - The filters show in every year as soon as any fetched event, in any year or in Kommande, has a category. A year without categorised events then shows zeros instead of losing its filters.
 - A filter stays on when the year changes.
@@ -328,7 +328,7 @@ Added in phase 6, for Jesse to approve:
 - The sheet closes with the cross, by tapping outside, or by going back.
 - In dark mode the sheet is dark. The card looks the same in both modes, because the receiver sees it outside the app.
 
-Added in phase 5, for Jesse to approve:
+Added in phase 5, approved by Jesse on 31 December 2026:
 
 - The text that is copied is the name, the date with its year and the description, each on its own line. The sheet then says "Kopierat".
 - The card grows if the name needs more room than 340 allows. A name with a very long word is written smaller, so the word isn't split.
@@ -362,7 +362,7 @@ A list with one choice: "Som telefonen" (default), then every language the app h
 
 ### 8.3 För redaktörer
 
-Added in phase 7, for Jesse to approve. It follows the canvas page "Sign-in and editing (proposal)".
+Added in phase 7, approved by Jesse on 31 December 2026. It follows the canvas page "Sign-in and editing (proposal)".
 
 **Signing in**
 
@@ -405,7 +405,7 @@ Added in phase 7, for Jesse to approve. It follows the canvas page "Sign-in and 
 | Yes | Failed | The saved list with a banner at the top |
 | Any | More days failed | The list, with an error at the bottom |
 
-Added in phase 4, for Jesse to approve:
+Added in phase 4, approved by Jesse on 31 December 2026:
 
 - A saved list where every event has ended counts as no saved list.
 - More days are not fetched until the saved list has been updated, because positions have shifted since it was saved and events could be skipped. If the update failed, the end of the list shows the error for more days, and "Försök igen" there updates the whole list.
@@ -437,7 +437,7 @@ Update at midnight if the app is open.
 | Offline, year saved | The year, with the same banner as Kommande below the filters |
 | Offline, year not saved | The error text below the header, without filters. The arrows still work, also when the list of years isn't saved |
 
-Added in phase 6, for Jesse to approve: months can't be opened while a year that isn't saved is loading. The list of years with events is saved too, so the arrows know where to stop without a connection.
+Added in phase 6, approved by Jesse on 31 December 2026: months can't be opened while a year that isn't saved is loading. The list of years with events is saved too, so the arrows know where to stop without a connection.
 
 ---
 
@@ -569,9 +569,9 @@ Leave room for texts 40 % longer than the Swedish. The mock was tested with part
 
 ### 12.6 Texts
 
-Language names ("Svenska", "English") are not translated. The English is a draft. "Spoken" means it is only read by a screen reader. "Plural" means it needs plural forms.
+Language names ("Svenska", "English") are not translated. "Spoken" means it is only read by a screen reader. "Plural" means it needs plural forms.
 
-| Key | Swedish | English draft |
+| Key | Swedish | English |
 |---|---|---|
 | `nav_upcoming` | Kommande | Upcoming |
 | `nav_year` | Året | Year |
@@ -685,7 +685,7 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `delete_failed` | Det gick inte att radera. | Couldn't delete. |
 | `event_deleted` (spoken) | Evenemanget är raderat. | The event has been deleted. |
 
-The rows from `range_within` down were added in phases 3, 5 and 7 and are drafts for Jesse to approve.
+The rows from `range_within` down were added in phases 3, 5 and 7, and approved by Jesse on 31 December 2026.
 
 ---
 

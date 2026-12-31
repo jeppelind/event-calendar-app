@@ -1,14 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  ScrollView,
-  StyleSheet,
-  View,
-  type TextInputInstance,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { saveEvent } from '@/data/changes';
 import { useToday } from '@/data/useToday';
@@ -22,6 +15,7 @@ import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { CategoryButtons } from '@/ui/CategoryButtons';
 import { IconButton } from '@/ui/IconButton';
+import { KeyboardScreen } from '@/ui/KeyboardScreen';
 import { ProblemBox } from '@/ui/ProblemBox';
 import { ScreenTitle } from '@/ui/ScreenTitle';
 import { TextField } from '@/ui/TextField';
@@ -39,7 +33,6 @@ export const EventForm = ({ event }: { event?: CalendarEvent }) => {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
-  const { top, bottom } = useSafeAreaInsets();
   const today = useToday();
   const nameField = useRef<TextInputInstance>(null);
 
@@ -83,7 +76,7 @@ export const EventForm = ({ event }: { event?: CalendarEvent }) => {
   const submitLabel = event ? 'save_changes' : 'add';
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={[styles.screen, { paddingTop: top }]}>
+    <KeyboardScreen>
       <View style={styles.header}>
         <ScreenTitle style={styles.title}>{t(event ? 'event_edit' : 'event_new')}</ScreenTitle>
         <IconButton
@@ -152,7 +145,7 @@ export const EventForm = ({ event }: { event?: CalendarEvent }) => {
           />
         </View>
       </ScrollView>
-      <View style={[styles.footer, { paddingBottom: bottom + 12 }]}>
+      <View style={styles.footer}>
         {problem && (
           <ProblemBox title={t(problems[problem][0])} text={t(problems[problem][1])} />
         )}
@@ -168,12 +161,11 @@ export const EventForm = ({ event }: { event?: CalendarEvent }) => {
           />
         )}
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   header: {
     minHeight: layout.headerContent,
     paddingHorizontal: layout.sideMargin,
@@ -189,5 +181,5 @@ const styles = StyleSheet.create({
   description: { marginTop: 16 },
   dates: { marginTop: 18, gap: 3 },
   label: { marginTop: 18, marginBottom: 6 },
-  footer: { paddingTop: 12, paddingHorizontal: layout.sideMargin, gap: 10 },
+  footer: { paddingVertical: 12, paddingHorizontal: layout.sideMargin, gap: 10 },
 });

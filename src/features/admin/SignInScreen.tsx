@@ -1,20 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  ScrollView,
-  StyleSheet,
-  View,
-  type TextInputInstance,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { signIn, type SignInResult } from '@/data/session';
 import { layout } from '@/theme/layout';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
+import { KeyboardScreen } from '@/ui/KeyboardScreen';
 import { ProblemBox } from '@/ui/ProblemBox';
 import { ScreenTitle } from '@/ui/ScreenTitle';
 import { TextField } from '@/ui/TextField';
@@ -24,7 +18,6 @@ const problems = { wrong: 'sign_in_wrong', later: 'try_later', offline: 'error_h
 export const SignInScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { top, bottom } = useSafeAreaInsets();
   const passwordField = useRef<TextInputInstance>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,13 +37,13 @@ export const SignInScreen = () => {
   };
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={[styles.screen, { paddingTop: top }]}>
+    <KeyboardScreen>
       <View style={styles.header}>
         <IconButton icon="back" size={26} label={t('back')} onPress={() => router.back()} />
       </View>
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingBottom: bottom + 32 }]}
+        contentContainerStyle={styles.content}
       >
         <ScreenTitle>{t('sign_in')}</ScreenTitle>
         <AppText variant="description" style={styles.text}>
@@ -97,14 +90,13 @@ export const SignInScreen = () => {
           style={problem ? styles.afterProblem : styles.button}
         />
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   header: { paddingStart: 8, paddingBottom: 12 },
-  content: { paddingHorizontal: layout.sideMargin },
+  content: { paddingHorizontal: layout.sideMargin, paddingBottom: 32 },
   text: { marginTop: 12, marginBottom: 28 },
   password: { marginTop: 18 },
   problem: { marginTop: 20 },

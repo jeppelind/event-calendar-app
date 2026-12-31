@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 
 import { useCalendarCheck } from '@/data/calendar';
 import { queryClient } from '@/data/queryClient';
+import { useIsEditor } from '@/data/session';
 import { useAppLanguage } from '@/i18n/useAppLanguage';
 import { useTheme } from '@/theme/useTheme';
 
@@ -31,6 +32,7 @@ const RootLayout = () => {
   const ready = loaded || failed !== null;
   useAppLanguage();
   useCalendarCheck();
+  const isEditor = useIsEditor();
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
@@ -50,7 +52,13 @@ const RootLayout = () => {
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        <Stack.Screen name="sign-in" />
+        <Stack.Protected guard={isEditor}>
+          <Stack.Screen name="new" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="edit/[id]" options={{ animation: 'slide_from_bottom' }} />
+        </Stack.Protected>
+      </Stack>
     </QueryClientProvider>
   );
 };

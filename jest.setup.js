@@ -9,3 +9,12 @@ jest.mock('expo-sqlite/kv-store', () => ({
     removeItemSync: (key) => mockStorage.delete(key),
   },
 }));
+
+jest.mock('expo-secure-store', () => {
+  const stored = (globalThis.mockSecureStorage ??= new Map());
+  return {
+    getItem: (key) => stored.get(key) ?? null,
+    setItemAsync: async (key, value) => void stored.set(key, value),
+    deleteItemAsync: async (key) => void stored.delete(key),
+  };
+});

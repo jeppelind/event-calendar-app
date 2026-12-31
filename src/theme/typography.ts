@@ -47,6 +47,8 @@ export const typography = {
   cardName: style(27, 700, 1.05, -0.035),
   cardDate: style(15, 400),
   monthName: style(15, 600),
+  fieldLabel: style(14, 600, 1.3),
+  field: style(17, 400),
   note: style(15, 400, 1.4),
   detail: style(14, 500, 1.2),
   filter: style(14, 600, 1.2),

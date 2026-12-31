@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useIsEditor } from '@/data/session';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 
@@ -11,14 +12,23 @@ import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 import { ScreenTitle } from './ScreenTitle';
 
-/** The gear to Inställningar, and what a view in the bottom menu has before it. */
+/** The gear to Inställningar, a plus for editors, and what a view in the bottom menu has before it. */
 export const HeaderBar = ({ children }: { children: ReactNode }) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const isEditor = useIsEditor();
   const { top } = useSafeAreaInsets();
   return (
     <View style={[styles.header, { paddingTop: top }]}>
       {children}
+      {isEditor && (
+        <IconButton
+          icon="add"
+          size={26}
+          label={t('event_add')}
+          onPress={() => router.push('/new')}
+        />
+      )}
       <IconButton
         icon="settings"
         size={25}

@@ -11,12 +11,16 @@ import {
 } from 'react-native';
 
 import { hasAccess, openInCalendar, saveToCalendar, useIsSaved } from '@/data/calendar';
+import { useIsEditor } from '@/data/session';
 import type { Day } from '@/domain/days';
 import type { CalendarEvent } from '@/domain/event';
 import { ShareSheet } from '@/features/share/ShareSheet';
 import { AppText } from '@/ui/AppText';
+import { focusAfterSheet } from '@/ui/BottomSheet';
 import { Button } from '@/ui/Button';
 import { useAnnounce } from '@/ui/useAnnounce';
+
+import { EditorActions } from './EditorActions';
 
 type Props = {
   event: CalendarEvent;
@@ -30,6 +34,7 @@ type Props = {
 export const EventActions = ({ event, today, color, background }: Props) => {
   const { t } = useTranslation();
   const saved = useIsSaved(event.id);
+  const isEditor = useIsEditor();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<'denied' | 'calendar_failed' | 'calendar_open_failed'>();
   const [sharing, setSharing] = useState(false);
@@ -56,12 +61,7 @@ export const EventActions = ({ event, today, color, background }: Props) => {
 
   const closeSheet = () => {
     setSharing(false);
-    // Once the sheet is gone. Until then the phone keeps the focus inside it.
-    setTimeout(() => {
-      if (shareButton.current) {
-        AccessibilityInfo.sendAccessibilityEvent(shareButton.current, 'focus');
-      }
-    }, 500);
+    focusAfterSheet(shareButton);
   };
 
   return (
@@ -86,6 +86,7 @@ export const EventActions = ({ event, today, color, background }: Props) => {
           style={styles.share}
         />
       </View>
+      {isEditor && <EditorActions event={event} color={color} />}
       {problem === 'denied' && <Denied color={color} />}
       {problem && problem !== 'denied' && <Failed text={t(problem)} color={color} />}
       {sharing && <ShareSheet event={event} today={today} onClose={closeSheet} />}

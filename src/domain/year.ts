@@ -106,3 +106,9 @@ export const yearArrows = (year: number, yearsWithEvents: readonly number[]) => 
   previous: yearsWithEvents.some((other) => other < year),
   next: yearsWithEvents.some((other) => other > year),
 });
+
+export const yearsTouched = (event: CalendarEvent) => {
+  const first = partsOf(event.startDay).year;
+  const last = partsOf(event.endDay).year;
+  return Array.from({ length: last - first + 1 }, (_, index) => first + index);
+};

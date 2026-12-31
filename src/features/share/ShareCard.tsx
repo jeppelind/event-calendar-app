@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { StyleSheet, View, type HostInstance, type TextStyle } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 
 import { categoryOf } from '@/domain/category';
 import { partsOf, type Day } from '@/domain/days';
@@ -7,31 +7,22 @@ import type { CalendarEvent } from '@/domain/event';
 import { patternOf } from '@/domain/pattern';
 import { useDates } from '@/i18n/useDates';
 import { cardColors, lightColors } from '@/theme/colors';
-import { typography } from '@/theme/typography';
+import { fitWord } from '@/theme/fitWord';
 import { AppText } from '@/ui/AppText';
 
 import { CardPattern } from './CardPattern';
 
-// The longest word that fits on one line at full size. Swedish has longer ones, so they shrink.
-const longestWord = 14;
-
-const nameStyle = (name: string) => {
-  const longest = Math.max(...name.split(/[\s-]+/).map((word) => word.length));
-  if (longest <= longestWord) return undefined;
-  const scale = longestWord / longest;
-  const { fontSize = 0, lineHeight = 0, letterSpacing = 0 } = typography.cardName as TextStyle;
-  return {
-    fontSize: fontSize * scale,
-    lineHeight: lineHeight * scale,
-    letterSpacing: letterSpacing * scale,
-  };
-};
+const cardWidth = 290;
+const panelMargin = 14;
+const panelPadding = 18;
+const nameWidth = cardWidth - 2 * (panelMargin + panelPadding);
 
 type Props = { event: CalendarEvent; today: Day; ref?: Ref<HostInstance> };
 
 /** Looks the same in light and dark, because the one who gets it sees it outside the app (spec 7). */
 export const ShareCard = ({ event, today, ref }: Props) => {
   const dates = useDates();
+  const { fontScale } = useWindowDimensions();
   const { background, pattern } = cardColors[categoryOf(event)];
   const { text } = lightColors;
   return (
@@ -47,7 +38,12 @@ export const ShareCard = ({ event, today, ref }: Props) => {
             {dates.timeLeft(event, today)}
           </AppText>
         </View>
-        <AppText variant="cardName" color={text} accessibilityLanguage="sv" style={[styles.name, nameStyle(event.name)]}>
+        <AppText
+          variant="cardName"
+          color={text}
+          accessibilityLanguage="sv"
+          style={[styles.name, fitWord('cardName', event.name, nameWidth, fontScale)]}
+        >
           {event.name}
         </AppText>
         <AppText variant="cardDate" color={text} style={styles.date}>
@@ -60,7 +56,7 @@ export const ShareCard = ({ event, today, ref }: Props) => {
 
 const styles = StyleSheet.create({
   card: {
-    width: 290,
+    width: cardWidth,
     minHeight: 340,
     borderRadius: 14,
     overflow: 'hidden',
@@ -68,7 +64,12 @@ const styles = StyleSheet.create({
   },
   // A margin here and not padding on the card. On phones a width of 100 % leaves out the padding, so
   // the pattern would stop short of the edges.
-  panel: { margin: 14, borderRadius: 10, paddingVertical: 16, paddingHorizontal: 18 },
+  panel: {
+    margin: panelMargin,
+    borderRadius: 10,
+    paddingVertical: 16,
+    paddingHorizontal: panelPadding,
+  },
   top: {
     flexDirection: 'row',
     flexWrap: 'wrap',

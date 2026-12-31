@@ -71,3 +71,11 @@ export const progressOf = (event: CalendarEvent, today: Day): Progress => {
 
   return { day, total, share: day / total, leading, trailing };
 };
+
+/** A new start day. The end day follows when the event is one day long, or would end before it starts. */
+export const withStart = ({ startDay, endDay }: EventDays, day: Day): EventDays => ({
+  startDay: day,
+  endDay: startDay === endDay || endDay < day ? day : endDay,
+});
+
+type EventDays = Pick<CalendarEvent, 'startDay' | 'endDay'>;

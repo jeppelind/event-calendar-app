@@ -185,6 +185,7 @@ One-day events today come first, then longer events in order of start date.
 - Bar: 14 high, radius 7, with diagonal stripes 8 wide. It uses the category's "next event" colour with stripes in its row colour. Sport in light mode uses `#6b5200` with stripes in `#463600`, because its own colours don't show on yellow. The track is the text colour at 15 %. Changed after Jesse's phone check on 31 December 2026, because a bar in the text colour looked dull.
 - Bar length = current day ÷ total days. Both the first and last day count.
 - Never show "Dag 1 av 1", "om 0 dagar" or "om 1 dagar".
+- A name with a word that is wider than the block is written smaller, so the word isn't split. This also goes for the block in 5.3 and the share card. It never gets smaller than the names in the list. Decided by Jesse on 31 December 2026.
 
 ### 5.3 Nothing ongoing
 
@@ -358,6 +359,35 @@ A list with one choice: "Som telefonen" (default), then every language the app h
 - Each language is written in its own language, so people can find theirs whatever the app is set to.
 - Below the list: "Evenemangens texter är alltid på svenska. Dina val sparas på den här telefonen."
 - Hide the whole setting while the app has only one language.
+
+### 8.3 För redaktörer
+
+Added in phase 7, for Jesse to approve. It follows the canvas page "Sign-in and editing (proposal)".
+
+**Signing in**
+
+- The last section in Inställningar has one line and a button: "Logga in" when signed out, and "Inloggad som {name}" with "Logga ut" when signed in. This is the only thing about editing that shows when signed out.
+- Signing in needs a connection. Signing out works without one.
+- Wrong details, too many tries and no connection each have their own text (12.6).
+- When a sign-in has ended, the app says so the next time a change is saved, and offers "Logga in". What was typed is kept.
+
+**When signed in, with role 1 or higher**
+
+- A plus button beside the gear in Kommande and Året opens "Nytt evenemang".
+- Open rows and blocks get "Redigera" and "Radera" below the ordinary buttons, under a thin line.
+
+**The form**
+
+- Name, description, first and last day, category, and a preview of the row in the list.
+- A new event starts on today's date and as Övrigt. The end follows the start for an event of one day, or when it would come before the start.
+- Only the name is required. A missing name is pointed out when the editor tries to save.
+- The dates open the phone's own date picker.
+- A failed save keeps everything that was typed. Nothing is saved for later.
+- If someone else has deleted the event, the app says so instead of saving.
+
+**Deleting** always asks first, in a sheet from the bottom. A copy that someone has saved in their own calendar stays there.
+
+**After a change** Kommande and every saved year show it at once, and what is on screen is fetched again.
 
 ---
 
@@ -619,8 +649,43 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `card_date` | {date} {year} | {date} {year} |
 | `copied` | Kopierat | Copied |
 | `share_failed` | Det gick inte att dela kortet. | Couldn't share the card. |
+| `editors` | För redaktörer | For editors |
+| `sign_in_reason` | Logga in för att lägga till och ändra evenemang. | Sign in to add and change events. |
+| `sign_in` | Logga in | Sign in |
+| `sign_out` | Logga ut | Sign out |
+| `signed_in_as` | Inloggad som {name} | Signed in as {name} |
+| `sign_in_text` | För dig som lägger till och ändrar evenemang. Du behöver inte logga in för att använda appen. | For people who add and change events. You don't need to sign in to use the app. |
+| `email` | E-post | Email |
+| `password` | Lösenord | Password |
+| `sign_in_failed` | Det gick inte att logga in. | Couldn't sign in. |
+| `sign_in_wrong` | Kontrollera e-post och lösenord. | Check your email and password. |
+| `try_later` | Vänta en stund och försök igen. | Wait a while and try again. |
+| `event_add` (spoken) | Lägg till evenemang | Add event |
+| `event_new` | Nytt evenemang | New event |
+| `event_edit` | Redigera | Edit |
+| `event_delete` | Radera | Delete |
+| `field_name` | Namn | Name |
+| `name_missing` | Skriv ett namn först. | Enter a name first. |
+| `field_description` | Beskrivning | Description |
+| `field_start` | Startar | Starts |
+| `field_end` | Slutar | Ends |
+| `field_category` | Kategori | Category |
+| `event_preview` | Så syns det i listan | How it looks in the list |
+| `add` | Lägg till | Add |
+| `save_changes` | Spara ändringar | Save changes |
+| `save_failed` | Det gick inte att spara. | Couldn't save. |
+| `text_kept` | Det du har skrivit finns kvar. | What you have written is still here. |
+| `signed_out_title` | Du är inte inloggad längre. | You're no longer signed in. |
+| `signed_out_text` | Logga in igen för att fortsätta. | Sign in again to continue. |
+| `event_gone` | Evenemanget finns inte längre. | The event no longer exists. |
+| `event_gone_text` | Någon annan har raderat det. | Someone else has deleted it. |
+| `delete_question` | Radera {name}? | Delete {name}? |
+| `delete_text` | Evenemanget försvinner för alla som använder appen. Det går inte att ångra. | The event disappears for everyone who uses the app. This can't be undone. |
+| `cancel` | Avbryt | Cancel |
+| `delete_failed` | Det gick inte att radera. | Couldn't delete. |
+| `event_deleted` (spoken) | Evenemanget är raderat. | The event has been deleted. |
 
-The rows from `range_within` down were added in phases 3 and 5 and are drafts for Jesse to approve.
+The rows from `range_within` down were added in phases 3, 5 and 7 and are drafts for Jesse to approve.
 
 ---
 

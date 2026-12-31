@@ -1,5 +1,5 @@
 import { categoryOf, hasCategories } from './category';
-import { dateShape, progressOf, timeLeft } from './event';
+import { dateShape, progressOf, timeLeft, withStart } from './event';
 import { testEvent } from '@/testing/testEvent';
 
 describe('time left', () => {
@@ -73,4 +73,12 @@ test('a missing or unknown category counts as Övrigt', () => {
   );
   expect(hasCategories([{ category: null }, {}])).toBe(false);
   expect(hasCategories([{ category: null }, { category: 'sport' }])).toBe(true);
+});
+
+test('the end follows the start for one day, and never comes before it', () => {
+  const oneDay = { startDay: '2027-12-31', endDay: '2027-12-31' };
+  expect(withStart(oneDay, '2028-02-29')).toEqual({ startDay: '2028-02-29', endDay: '2028-02-29' });
+  const long = { startDay: '2027-11-28', endDay: '2028-01-02' };
+  expect(withStart(long, '2027-12-31')).toEqual({ startDay: '2027-12-31', endDay: '2028-01-02' });
+  expect(withStart(long, '2028-01-03')).toEqual({ startDay: '2028-01-03', endDay: '2028-01-03' });
 });

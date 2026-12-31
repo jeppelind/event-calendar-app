@@ -10,6 +10,7 @@ import { IconButton } from '@/ui/IconButton';
 import { ScreenTitle } from '@/ui/ScreenTitle';
 
 import { AppearanceChoice } from './AppearanceChoice';
+import { EditorSection } from './EditorSection';
 import { LanguageChoice } from './LanguageChoice';
 
 type Props = { availableLanguages?: readonly { code: string; name: string }[] };
@@ -37,6 +38,7 @@ export const SettingsScreen = ({ availableLanguages = languages }: Props) => {
             <LanguageChoice languages={availableLanguages} />
           </>
         )}
+        <EditorSection />
       </ScrollView>
     </View>
   );

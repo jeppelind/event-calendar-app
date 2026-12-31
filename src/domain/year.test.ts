@@ -1,5 +1,5 @@
 import { testEvent } from '@/testing/testEvent';
-import { buildYear, countByCategory, eventsInYear, yearArrows } from './year';
+import { buildYear, countByCategory, eventsInYear, yearArrows, yearsTouched } from './year';
 
 const goat = testEvent('Gävlebocken', '2026-11-29', '2027-01-02');
 const jazz = testEvent('Jazzveckan', '2027-04-28', '2027-05-03', 'musik');
@@ -107,4 +107,10 @@ test('the arrows pass through years without events and stop at the ends', () => 
   expect(yearArrows(2026, [2025, 2027])).toEqual({ previous: true, next: true });
   expect(yearArrows(2027, [2025, 2027])).toEqual({ previous: true, next: false });
   expect(yearArrows(2027, [])).toEqual({ previous: false, next: false });
+});
+
+test('the years an event touches', () => {
+  expect(yearsTouched(testEvent('Nyårsafton', '2027-12-31'))).toEqual([2027]);
+  expect(yearsTouched(testEvent('Gävlebocken', '2026-11-29', '2027-01-02'))).toEqual([2026, 2027]);
+  expect(yearsTouched(testEvent('Lång', '2026-12-31', '2028-01-01'))).toEqual([2026, 2027, 2028]);
 });

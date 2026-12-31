@@ -1,5 +1,7 @@
 import type { CalendarEvent } from '@/domain/event';
 
+import { authorization } from './session';
+
 /** The API's own code, such as `BAD_USER_INPUT`, or the HTTP status when it sent none. */
 export class ApiError extends Error {
   constructor(readonly code: string) {
@@ -28,7 +30,7 @@ export const request = async <T>(
 ): Promise<T> => {
   const response = await fetch(`${process.env.EXPO_PUBLIC_ENDPOINT}/graphql`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authorization() },
     body: JSON.stringify({ query, variables }),
     signal,
   });
@@ -90,3 +92,44 @@ export const fetchYears = async (signal?: AbortSignal) => {
   );
   return getEventYears;
 };
+
+export type EventInput = {
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  /** Left out, the category stays as it is. `null` is Övrigt. */
+  category?: string | null;
+};
+
+export const createEvent = async (input: EventInput) => {
+  const { createEvent: event } = await request<{ createEvent: ApiEvent }>(
+    `mutation Create($input: EventInput) {
+      createEvent(input: $input) {
+        ${eventFields}
+      }
+    }`,
+    { input },
+  );
+  return toEvents([event])[0];
+};
+
+/** Nothing when the event no longer exists. */
+export const updateEvent = async (id: string, input: EventInput) => {
+  const { updateEvent: event } = await request<{ updateEvent: ApiEvent | null }>(
+    `mutation Update($id: String, $input: EventInput) {
+      updateEvent(id: $id, input: $input) {
+        ${eventFields}
+      }
+    }`,
+    { id, input },
+  );
+  return toEvents([event]).at(0);
+};
+
+/** Also works when the event was already gone. */
+export const deleteEvent = (id: string) =>
+  request<{ deleteEvent: number }>(
+    'mutation Delete($id: String) { deleteEvent(id: $id) }',
+    { id },
+  );

@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { categoryOf } from '@/domain/category';
 import type { Day } from '@/domain/days';
 import { isOneDay, isOngoing, progressOf, type CalendarEvent } from '@/domain/event';
 import { useDates } from '@/i18n/useDates';
+import { fitWord } from '@/theme/fitWord';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
@@ -46,9 +47,12 @@ const useBlockTexts = (event: CalendarEvent, today: Day) => {
   };
 };
 
+const nameVariants = { today: 'todayName', next: 'nextName', ongoing: 'ongoingName' } as const;
+
 /** The large block for an event today, an ongoing one, or the next when nothing is ongoing. */
 export const EventBlock = memo(function EventBlock({ event, today, open, onToggle }: Props) {
   const { colors } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
   const { leading, trailing, share } = useBlockTexts(event, today);
   const categoryColors = colors.category[categoryOf(event)];
   const { strong, onStrong } = categoryColors;
@@ -76,9 +80,12 @@ export const EventBlock = memo(function EventBlock({ event, today, open, onToggl
           <Arrow open={open} color={onStrong} />
         </View>
         <AppText
-          variant={({ today: 'todayName', next: 'nextName', ongoing: 'ongoingName' } as const)[kind]}
+          variant={nameVariants[kind]}
           color={onStrong}
-          style={styles[kind]}
+          style={[
+            styles[kind],
+            fitWord(nameVariants[kind], event.name, width - 2 * layout.sideMargin, fontScale),
+          ]}
         >
           {event.name}
         </AppText>

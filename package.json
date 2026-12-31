@@ -6,7 +6,7 @@
   "license": "ISC",
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start --go",
+    "start": "EXPO_NO_REDIRECT_PAGE=1 expo start --go",
     "start:dev": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",

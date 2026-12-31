@@ -97,5 +97,10 @@
   "weekday_short_3": "Thu",
   "weekday_short_4": "Fri",
   "weekday_short_5": "Sat",
-  "weekday_short_6": "Sun"
+  "weekday_short_6": "Sun",
+  "calendar_failed": "Couldn't save to the calendar.",
+  "card_date": "{{date}} {{year}}",
+  "copied": "Copied",
+  "share_failed": "Couldn't share the card.",
+  "calendar_open_failed": "Couldn't open the calendar."
 }

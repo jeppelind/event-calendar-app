@@ -97,5 +97,10 @@
   "weekday_short_3": "tor",
   "weekday_short_4": "fre",
   "weekday_short_5": "lör",
-  "weekday_short_6": "sön"
+  "weekday_short_6": "sön",
+  "calendar_failed": "Det gick inte att spara i kalendern.",
+  "card_date": "{{date}} {{year}}",
+  "copied": "Kopierat",
+  "share_failed": "Det gick inte att dela kortet.",
+  "calendar_open_failed": "Det gick inte att öppna kalendern."
 }

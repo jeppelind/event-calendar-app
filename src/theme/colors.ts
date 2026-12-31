@@ -86,3 +86,16 @@ export const darkColors: Colors = {
     arsdag: { row: '#12337a', next: '#2a5fc4', strong: '#dbe7fd', onStrong: ink, dot: '#78abff' },
   },
 };
+
+/** Behind the share sheet. */
+export const backdrop = 'rgba(10, 14, 20, 0.72)';
+
+/** The share card, the same in light and dark (spec 7). Copied from the canvas. */
+export const cardColors: Record<CategoryKey, { background: string; pattern: string }> = {
+  ovrigt: { background: '#2a7a42', pattern: '#0f4423' },
+  musik: { background: '#86329f', pattern: '#4d145f' },
+  sport: { background: '#e3b000', pattern: '#ffd02b' },
+  noje: { background: '#b82235', pattern: '#701020' },
+  temadag: { background: '#a04304', pattern: '#6b2800' },
+  arsdag: { background: '#2a5fc4', pattern: '#12337a' },
+};

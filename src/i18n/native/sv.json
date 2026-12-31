@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Sparar de evenemang du väljer och öppnar dem i din kalender.",
+    "NSCalendarsFullAccessUsageDescription": "Sparar de evenemang du väljer och öppnar dem i din kalender."
+  }
+}

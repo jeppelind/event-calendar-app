@@ -237,6 +237,13 @@ The row grows in place and shows:
 - If the event has been removed from the calendar, the button goes back to "Spara i kalender".
 - If the app has no access to the calendar, the open row says so below the buttons: "Appen har inte tillgång till din kalender. Du kan ändra det i telefonens inställningar." A link, "Öppna inställningar", goes there. The message shows when the user tries to save, never before.
 
+Added in phase 5, for Jesse to approve:
+
+- Events are saved as whole days. On an iPhone they go in the default calendar. On Android they go in the first visible main calendar that can be changed, or else the first one that can.
+- An iPhone can't open its calendar app on a single event, so there "Visa i kalender" opens the event's first day.
+- If something else goes wrong, the open row says "Det gick inte att spara i kalendern." or "Det gick inte att öppna kalendern."
+- The large blocks have no saved icon when closed, because the canvas shows none. The button inside says "Visa i kalender".
+
 ### 5.7 Empty days
 
 A run of days without events is a 22 high row of dots. Each dot is 5 wide in a step of 11.
@@ -311,6 +318,11 @@ Tapping a month opens its events right below it, using the same rows as in Komma
 - The round button copies the event as text. Spoken label: "Kopiera som text".
 - The sheet closes with the cross, by tapping outside, or by going back.
 - In dark mode the sheet is dark. The card looks the same in both modes, because the receiver sees it outside the app.
+
+Added in phase 5, for Jesse to approve:
+
+- The text that is copied is the name, the date with its year and the description, each on its own line. The sheet then says "Kopierat".
+- The card grows if the name needs more room than 340 allows. A name with a very long word is written smaller, so the word isn't split.
 
 ---
 
@@ -592,8 +604,13 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `range_long_across` | {start} {startMonth} till {end} {endMonth} | {start} {startMonth} to {end} {endMonth} |
 | `month_short_1` to `month_short_12` | jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec | Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec |
 | `weekday_short_0` to `weekday_short_6` | mån, tis, ons, tor, fre, lör, sön | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
+| `calendar_failed` | Det gick inte att spara i kalendern. | Couldn't save to the calendar. |
+| `calendar_open_failed` | Det gick inte att öppna kalendern. | Couldn't open the calendar. |
+| `card_date` | {date} {year} | {date} {year} |
+| `copied` | Kopierat | Copied |
+| `share_failed` | Det gick inte att dela kortet. | Couldn't share the card. |
 
-The rows from `range_within` down were added in phase 3 and are drafts for Jesse to approve.
+The rows from `range_within` down were added in phases 3 and 5 and are drafts for Jesse to approve.
 
 ---
 

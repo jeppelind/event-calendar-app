@@ -6,7 +6,7 @@ import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 
 import { AppText } from './AppText';
-import { FilledButton } from './FilledButton';
+import { Button } from './Button';
 import { useAnnounce } from './useAnnounce';
 
 type Props = { onRetry: () => void; busy: boolean };
@@ -39,7 +39,7 @@ export const OfflineBanner = ({ onRetry, busy }: Props) => {
       >
         <AppText variant="bannerStrong">{title}</AppText> {text}
       </AppText>
-      <FilledButton small busy={busy} label={t('retry')} onPress={onRetry} />
+      <Button size="small" busy={busy} label={t('retry')} onPress={onRetry} />
     </View>
   );
 };

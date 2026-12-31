@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
+import { useCalendarCheck } from '@/data/calendar';
 import { queryClient } from '@/data/queryClient';
 import { useAppLanguage } from '@/i18n/useAppLanguage';
 import { useTheme } from '@/theme/useTheme';
@@ -29,6 +30,7 @@ const RootLayout = () => {
   // Without the font the app is still usable in the phone's own.
   const ready = loaded || failed !== null;
   useAppLanguage();
+  useCalendarCheck();
 
   useEffect(() => {
     if (ready) SplashScreen.hide();

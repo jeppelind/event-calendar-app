@@ -11,6 +11,7 @@ import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
 
 import { Arrow } from './Arrow';
+import { EventActions } from './EventActions';
 import { ProgressBar } from './ProgressBar';
 
 type Props = {
@@ -92,6 +93,9 @@ export const EventBlock = memo(function EventBlock({ event, today, open, onToggl
         >
           {event.description}
         </AppText>
+      )}
+      {open && (
+        <EventActions event={event} today={today} color={onStrong} background={strong} />
       )}
     </View>
   );

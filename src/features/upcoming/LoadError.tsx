@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
-import { FilledButton } from '@/ui/FilledButton';
+import { Button } from '@/ui/Button';
 import { useAnnounce } from '@/ui/useAnnounce';
 
 type Props = { onRetry: () => void };
@@ -21,7 +21,7 @@ export const LoadError = ({ onRetry }: Props) => {
       <AppText variant="description" style={[styles.centered, styles.hint]}>
         {t('error_hint')}
       </AppText>
-      <FilledButton label={t('retry')} onPress={onRetry} />
+      <Button label={t('retry')} onPress={onRetry} />
     </View>
   );
 };
@@ -38,7 +38,7 @@ export const LoadMoreError = ({ onRetry }: Props) => {
       style={[styles.more, { backgroundColor: colors.quiet }]}
     >
       <AppText variant="message">{t('error_more')}</AppText>
-      <FilledButton label={t('retry')} onPress={onRetry} />
+      <Button label={t('retry')} onPress={onRetry} />
     </View>
   );
 };

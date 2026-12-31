@@ -718,7 +718,9 @@ The rows from `range_within` down were added in phases 3, 5 and 7, and approved 
 
 ## 14. Checklist before release
 
-The ticked lines were checked on 31 December 2026 in a browser copy of the app with set dates and events, and by the automatic tests. "With only one language" was checked by a test only. The rest need a phone.
+The ticked lines were checked on 31 December 2026 in a browser copy of the app with set dates and events, and by the automatic tests. "With only one language" was checked by a test only.
+
+The same day Jesse went through the app on an Android phone in Expo Go and reported that it works as expected, as a whole and not line by line. The two lines about saving are ticked from that. The lines still open also need an iPhone, where they work differently.
 
 - [x] A one-day event today shows "Idag", with no bar and no "Dag 1 av 1"
 - [x] The last day of a longer event shows "Sista dagen"
@@ -727,8 +729,8 @@ The ticked lines were checked on 31 December 2026 in a browser copy of the app w
 - [x] An event across New Year appears in both years
 - [x] Two events on the same date each get a row
 - [x] Opening a row never moves the row that was tapped
-- [ ] A saved event still shows as saved after a restart
-- [ ] "Visa i kalender" opens the right event or day in the calendar app
+- [x] A saved event still shows as saved after a restart
+- [ ] "Visa i kalender" opens the right event or day in the calendar app (Android done, iPhone left)
 - [x] With no categories from the API: all green, no category names, no filters
 - [x] When categories appear in the API, colours, names and filters show without an app update
 - [x] Offline, the saved list appears with correct "Idag" and "Om … dagar"
@@ -743,10 +745,10 @@ The ticked lines were checked on 31 December 2026 in a browser copy of the app w
 - [x] All screens work with texts 40 % longer, such as with a test language
 - [x] Plurals are right for 1, 2 and 5 days in every language
 - [x] A year that was never fetched shows the error offline, and the arrows still work
-- [ ] The calendar message shows only after trying to save without access
+- [x] The calendar message shows only after trying to save without access
 - [x] All screens work in light and dark mode
-- [ ] All screens work with the largest text size
-- [ ] Kommande and Året can be used fully with a screen reader
+- [ ] All screens work with the largest text size (Android done, iPhone left)
+- [ ] Kommande and Året can be used fully with a screen reader (Android done, iPhone left)
 
 ---
 

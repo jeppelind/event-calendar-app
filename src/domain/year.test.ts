@@ -107,6 +107,7 @@ test('the arrows pass through years without events and stop at the ends', () => 
   expect(yearArrows(2026, [2025, 2027])).toEqual({ previous: true, next: true });
   expect(yearArrows(2027, [2025, 2027])).toEqual({ previous: true, next: false });
   expect(yearArrows(2027, [])).toEqual({ previous: false, next: false });
+  expect(yearArrows(2027, undefined)).toEqual({ previous: true, next: true });
 });
 
 test('the years an event touches', () => {

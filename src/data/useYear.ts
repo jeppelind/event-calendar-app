@@ -29,7 +29,8 @@ export const useYear = (year: number) => {
 
   return {
     events: events.data,
-    years: years.data ?? [],
+    /** Undefined when they couldn't be fetched and none are saved. */
+    years: years.data ?? (years.isError ? undefined : []),
     showsCategories: known.some((list) => list && hasCategories(list)),
     isFetching: events.isFetching || years.isFetching,
     updateFailed: events.isError || (events.isSuccess && years.isError),

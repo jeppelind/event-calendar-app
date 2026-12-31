@@ -101,10 +101,13 @@ const markDay = (
 const twoColors = (events: readonly CalendarEvent[]) =>
   [...new Set(events.map(categoryOf))].slice(0, 2);
 
-/** The arrows pass through years without events, from the first year to the last (API spec 5.3). */
-export const yearArrows = (year: number, yearsWithEvents: readonly number[]) => ({
-  previous: yearsWithEvents.some((other) => other < year),
-  next: yearsWithEvents.some((other) => other > year),
+/**
+ * The arrows pass through years without events, from the first year to the last (API spec 5.3).
+ * Without a list of years there is nowhere to stop, so both work (spec 9.4).
+ */
+export const yearArrows = (year: number, yearsWithEvents: readonly number[] | undefined) => ({
+  previous: yearsWithEvents?.some((other) => other < year) ?? true,
+  next: yearsWithEvents?.some((other) => other > year) ?? true,
 });
 
 export const yearsTouched = (event: CalendarEvent) => {

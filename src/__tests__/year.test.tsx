@@ -151,3 +151,11 @@ test('offline: a saved year has a banner, and another has the error and working 
   await press('Försök igen');
   expect(await screen.findByText('Musik 0')).toBeOnTheScreen();
 });
+
+test('offline without any saved year, the arrows still work', async () => {
+  mockOffline();
+  await open();
+  expect(await screen.findByText('Det gick inte att hämta 2027')).toBeOnTheScreen();
+  await press('Förra året');
+  expect(await screen.findByText('Det gick inte att hämta 2026')).toBeOnTheScreen();
+});

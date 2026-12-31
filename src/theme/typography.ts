@@ -1,0 +1,44 @@
+import type { TextStyle } from 'react-native';
+
+// Spec 4.1. Each weight is its own font family, because that works the same on both platforms.
+const family = {
+  400: 'InstrumentSans_400Regular',
+  500: 'InstrumentSans_500Medium',
+  600: 'InstrumentSans_600SemiBold',
+  700: 'InstrumentSans_700Bold',
+} as const;
+
+type Weight = keyof typeof family;
+
+const style = (fontSize: number, weight: Weight, lineHeight?: number, spacing = 0): TextStyle => ({
+  fontFamily: family[weight],
+  fontSize,
+  ...(lineHeight ? { lineHeight: Math.round(fontSize * lineHeight) } : null),
+  ...(spacing ? { letterSpacing: fontSize * spacing } : null),
+});
+
+export const typography = {
+  year: style(60, 700, 1, -0.065),
+  todayName: style(50, 700, 1.04, -0.03),
+  nextName: style(46, 700, 1.04, -0.03),
+  ongoingName: style(36, 700, 1.04, -0.03),
+  screenTitle: style(34, 700, 1.1, -0.03),
+  screenTitleSmall: style(28, 700, 1.1, -0.03),
+  dateNumber: style(30, 700, 1, -0.04),
+  monthHeading: style(26, 700, 1.15, -0.025),
+  sectionHeading: style(22, 700, 1.2, -0.02),
+  eventName: style(19, 600, 1.2),
+  description: style(17, 400, 1.4),
+  choice: style(17, 500),
+  choiceSelected: style(17, 700),
+  label: style(16, 700, 1.2),
+  button: style(16, 600),
+  monthName: style(15, 600),
+  note: style(15, 400, 1.4),
+  detail: style(14, 500, 1.2),
+  filter: style(14, 600, 1.2),
+  menu: style(13, 500),
+  menuSelected: style(13, 700),
+} satisfies Record<string, TextStyle>;
+
+export type TypographyKey = keyof typeof typography;

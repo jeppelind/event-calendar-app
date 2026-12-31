@@ -185,7 +185,7 @@ One-day events today come first, then longer events in order of start date.
 - Bar: 14 high, radius 7, with diagonal stripes 8 wide. It uses the category's "next event" colour with stripes in its row colour. Sport in light mode uses `#6b5200` with stripes in `#463600`, because its own colours don't show on yellow. The track is the text colour at 15 %. Changed after Jesse's phone check on 31 December 2026, because a bar in the text colour looked dull.
 - Bar length = current day ÷ total days. Both the first and last day count.
 - Never show "Dag 1 av 1", "om 0 dagar" or "om 1 dagar".
-- A name with a word that is wider than the block is written smaller, so the word isn't split. This also goes for the block in 5.3 and the share card. It never gets smaller than the names in the list. Decided by Jesse on 31 December 2026.
+- A name with a word that is wider than the block is written smaller, so the word isn't split. This also goes for the block in 5.3 and the share card. It never gets smaller than the names in the list. Decided by Jesse on 31 December 2026. With larger text on the phone, screen titles and the choices in Utseende do the same.
 
 ### 5.3 Nothing ongoing
 
@@ -435,7 +435,7 @@ Update at midnight if the app is open.
 | Loading, year not saved | Header, filter names without numbers, "Hämtar 2027" and all months with small dots only |
 | Loading, year saved | The saved year at once, updated when the new data arrives |
 | Offline, year saved | The year, with the same banner as Kommande below the filters |
-| Offline, year not saved | The error text below the header, without filters. The arrows still work |
+| Offline, year not saved | The error text below the header, without filters. The arrows still work, also when the list of years isn't saved |
 
 Added in phase 6, for Jesse to approve: months can't be opened while a year that isn't saved is loading. The list of years with events is saved too, so the arrows know where to stop without a connection.
 
@@ -718,31 +718,33 @@ The rows from `range_within` down were added in phases 3, 5 and 7 and are drafts
 
 ## 14. Checklist before release
 
-- [ ] A one-day event today shows "Idag", with no bar and no "Dag 1 av 1"
-- [ ] The last day of a longer event shows "Sista dagen"
-- [ ] "om 0 dagar" and "om 1 dagar" never appear
-- [ ] An event across two months shows as "28 apr–3 maj", and in both months in Året
-- [ ] An event across New Year appears in both years
-- [ ] Two events on the same date each get a row
-- [ ] Opening a row never moves the row that was tapped
+The ticked lines were checked on 31 December 2026 in a browser copy of the app with set dates and events, and by the automatic tests. "With only one language" was checked by a test only. The rest need a phone.
+
+- [x] A one-day event today shows "Idag", with no bar and no "Dag 1 av 1"
+- [x] The last day of a longer event shows "Sista dagen"
+- [x] "om 0 dagar" and "om 1 dagar" never appear
+- [x] An event across two months shows as "28 apr–3 maj", and in both months in Året
+- [x] An event across New Year appears in both years
+- [x] Two events on the same date each get a row
+- [x] Opening a row never moves the row that was tapped
 - [ ] A saved event still shows as saved after a restart
 - [ ] "Visa i kalender" opens the right event or day in the calendar app
-- [ ] With no categories from the API: all green, no category names, no filters
-- [ ] When categories appear in the API, colours, names and filters show without an app update
-- [ ] Offline, the saved list appears with correct "Idag" and "Om … dagar"
-- [ ] Every "Försök igen" works
-- [ ] An event without a category, among others that have one, is green and shows no category name
-- [ ] No visible or spoken text is hardcoded
-- [ ] Changing the phone's language changes all interface texts and dates, but not event texts
-- [ ] With only one language in the app, the language setting is not shown
-- [ ] A language picked in Inställningar wins over the phone's language, also after a restart
-- [ ] A phone in a language the app lacks gets English, or Swedish until English exists
-- [ ] A category the app doesn't know shows as Övrigt
-- [ ] All screens work with texts 40 % longer, such as with a test language
-- [ ] Plurals are right for 1, 2 and 5 days in every language
-- [ ] A year that was never fetched shows the error offline, and the arrows still work
+- [x] With no categories from the API: all green, no category names, no filters
+- [x] When categories appear in the API, colours, names and filters show without an app update
+- [x] Offline, the saved list appears with correct "Idag" and "Om … dagar"
+- [x] Every "Försök igen" works
+- [x] An event without a category, among others that have one, is green and shows no category name
+- [x] No visible or spoken text is hardcoded
+- [x] Changing the phone's language changes all interface texts and dates, but not event texts
+- [x] With only one language in the app, the language setting is not shown
+- [x] A language picked in Inställningar wins over the phone's language, also after a restart
+- [x] A phone in a language the app lacks gets English, or Swedish until English exists
+- [x] A category the app doesn't know shows as Övrigt
+- [x] All screens work with texts 40 % longer, such as with a test language
+- [x] Plurals are right for 1, 2 and 5 days in every language
+- [x] A year that was never fetched shows the error offline, and the arrows still work
 - [ ] The calendar message shows only after trying to save without access
-- [ ] All screens work in light and dark mode
+- [x] All screens work in light and dark mode
 - [ ] All screens work with the largest text size
 - [ ] Kommande and Året can be used fully with a screen reader
 

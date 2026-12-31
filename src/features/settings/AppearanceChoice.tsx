@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { appearances, useSettings } from '@/data/settings';
+import { fitWord } from '@/theme/fitWord';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
@@ -24,7 +25,7 @@ const ringSpace = 3;
 export const AppearanceChoice = () => {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { width: screen } = useWindowDimensions();
+  const { width: screen, fontScale } = useWindowDimensions();
   const chosen = useSettings((state) => state.appearance);
   const setAppearance = useSettings((state) => state.setAppearance);
   const available = (screen - 2 * layout.sideMargin - 2 * smallestGap) / 3;
@@ -62,7 +63,10 @@ export const AppearanceChoice = () => {
                   </View>
                 )}
               </View>
-              <AppText variant="label" style={styles.label}>
+              <AppText
+                variant="label"
+                style={[styles.label, fitWord('label', t(labels[appearance]), width, fontScale)]}
+              >
                 {t(labels[appearance])}
               </AppText>
             </Pressable>

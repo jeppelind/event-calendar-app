@@ -22,7 +22,8 @@ const widthOf = (word: string) =>
 
 /**
  * A smaller type size for a name with a word that is wider than the line, so that the word isn't
- * split. Undefined when every word fits. Never smaller than the names in the list.
+ * split. Undefined when every word fits. Never smaller than the names in the list, or than the text
+ * itself is without larger text on the phone.
  */
 export const fitWord = (
   variant: TypographyKey,
@@ -38,7 +39,7 @@ export const fitWord = (
     ...words.map((word) => widthOf(word) * fontSize + word.length * letterSpacing),
   );
   if (widest * fontScale <= width) return undefined;
-  const smallest = Math.min((typography.eventName.fontSize ?? 0) / fontSize, 1);
+  const smallest = Math.min((typography.eventName.fontSize ?? 0) / fontSize, 1 / Math.max(fontScale, 1));
   const scale = Math.max(width / (widest * fontScale), smallest);
   return {
     fontSize: fontSize * scale,

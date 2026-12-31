@@ -30,3 +30,12 @@ test('a line can break after a hyphen', () => {
 test('it is never smaller than the names in the list', () => {
   expect(size('Kommunfullmäktigesammanträdesdagarna', line, 2)).toBe(19);
 });
+
+test('with larger text, small texts can go back to their normal size but not below it', () => {
+  const row = (name: string) => fitWord('eventName', name, 200, 2)?.fontSize;
+  expect(row('Konsert')).toBeUndefined();
+  expect(row('Robotdagarna')).toBeLessThan(19);
+  expect(row('Robotdagarna')).toBeGreaterThan(9.5);
+  expect(row('Orienteringstävlingarna i skogen')).toBe(9.5);
+  expect(fitWord('eventName', 'Orienteringstävlingarna', 100, 1)?.fontSize).toBe(19);
+});

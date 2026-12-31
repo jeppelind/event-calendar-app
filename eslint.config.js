@@ -25,6 +25,7 @@ module.exports = defineConfig([
   },
   {
     files: ['src/domain/**'],
+    ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

@@ -203,7 +203,7 @@ Reading and signing in have limits. Over a limit, the API answers HTTP 429 with 
 
 ## 7. Errors
 
-GraphQL errors answer HTTP 200 as today, with a fixed code in `errors[0].extensions.code`. The app chooses its own text from the code, and never shows the API's message.
+GraphQL errors answer HTTP 200 as today, except a query or value that doesn't fit the schema, such as an unknown category, which answers HTTP 400. Both come with a fixed code in `errors[0].extensions.code`. The app chooses its own text from the code, and never shows the API's message.
 
 | Code | When |
 |---|---|
@@ -214,6 +214,23 @@ GraphQL errors answer HTTP 200 as today, with a fixed code in `errors[0].extensi
 
 - `/login` answers HTTP 400 for wrong details, with the same text for a wrong email and a wrong password.
 
-## 8. Not included
+## 8. Test events on staging
+
+Staging has 64 events, and 55 of them are upcoming on 31 December 2026, which makes three pages. 52 were added for the app:
+
+| To test | Look at |
+|---|---|
+| Three events on the same day, during a longer one | 7 July 2027 |
+| Overlapping events in different categories | 15 May and 6 November 2027 |
+| A long event across months | Fotbollsturneringen, 10 June to 11 July 2027 |
+| An event across New Year | Vinteruppehållet, 20 December 2027 to 7 January 2028 |
+| A month without events | August 2027 |
+| A year without events, between others | 2029 |
+| A leap day | 29 February 2028 |
+| A very long name | Teaterveckan, 15 March 2027 |
+| No description | Pannkaksdagen, 20 February 2027 |
+| A long description | Semmeltävlingen, 9 February 2027 |
+
+## 9. Not included
 
 Repeating events, imports, an admin page, creating accounts, clock times, places, translated event texts, undoing a delete, and a history of changes.

@@ -1,61 +1,22 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import type { ReactNode } from 'react';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**
  * A whole screen with text fields. It keeps its content above the keyboard, and inside the phone's
- * safe area at the top and bottom.
+ * safe area at the top and bottom, so nothing inside it may add the safe area again.
+ *
+ * On Android the safe area at the bottom can include the keyboard while it is open:
+ * https://github.com/AppAndFlow/react-native-safe-area-context/pull/823
+ * The safe area is therefore outside KeyboardAvoidingView, which then only adds what is missing.
  */
 export const KeyboardScreen = ({ children }: { children: ReactNode }) => {
   const { top, bottom } = useSafeAreaInsets();
-  const Space = Platform.OS === 'ios' ? IosSpace : AndroidSpace;
   return (
-    <View style={[styles.screen, { paddingTop: top, paddingBottom: bottom }]}>
-      <Space>{children}</Space>
-    </View>
-  );
-};
-
-const IosSpace = ({ children }: { children: ReactNode }) => (
-  <KeyboardAvoidingView behavior="padding" style={styles.screen}>
-    {children}
-  </KeyboardAvoidingView>
-);
-
-/**
- * KeyboardAvoidingView goes by the keyboard's position, and made the space twice on an Android
- * phone. This goes by the keyboard's height, less what Android has already taken off the screen.
- */
-const AndroidSpace = ({ children }: { children: ReactNode }) => {
-  const window = useWindowDimensions();
-  const { top, bottom } = useSafeAreaInsets();
-  const [height, setHeight] = useState<number>();
-  // Without the phone's navigation bar, which the safe area covers.
-  const [keyboard, setKeyboard] = useState(0);
-
-  useEffect(() => {
-    const listeners = [
-      Keyboard.addListener('keyboardDidShow', (event) => setKeyboard(event.endCoordinates.height)),
-      Keyboard.addListener('keyboardDidHide', () => setKeyboard(0)),
-    ];
-    return () => listeners.forEach((listener) => listener.remove());
-  }, []);
-
-  const taken = height === undefined ? 0 : Math.max(window.height - top - bottom - height, 0);
-  return (
-    <View
-      testID="keyboard-space"
-      onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
-      style={[styles.screen, { paddingBottom: Math.max(keyboard - taken, 0) }]}
-    >
-      {children}
+    <View testID="safe-area" style={[styles.screen, { paddingTop: top, paddingBottom: bottom }]}>
+      <KeyboardAvoidingView testID="keyboard-space" behavior="padding" style={styles.screen}>
+        {children}
+      </KeyboardAvoidingView>
     </View>
   );
 };

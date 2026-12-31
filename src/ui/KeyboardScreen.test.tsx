@@ -1,48 +1,80 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { DeviceEventEmitter, Dimensions, Platform, StyleSheet, Text } from 'react-native';
+import { DeviceEventEmitter, Platform, StyleSheet, Text } from 'react-native';
 
 import { KeyboardScreen } from './KeyboardScreen';
 
 let mockInsets = { top: 0, bottom: 0 };
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => mockInsets }));
 
-const window = { ...Dimensions.get('window'), height: 900 };
-const keyboard = { endCoordinates: { height: 316, screenX: 0, screenY: 0, width: 400 } };
+const screenHeight = 900;
+const top = 40;
+const navigationBar = 24;
+/** From the bottom of the screen, so with the navigation bar. */
+const keyboardHeight = 340;
 
-const show = (bottom: number) => {
-  mockInsets = { top: 40, bottom };
-  return render(
-    <KeyboardScreen>
-      <Text>Namn</Text>
-    </KeyboardScreen>,
-  );
-};
-const layout = (height: number) =>
-  fireEvent(screen.getByTestId('keyboard-space'), 'layout', {
-    nativeEvent: { layout: { x: 0, y: 0, width: 400, height } },
+const page = (
+  <KeyboardScreen>
+    <Text>Namn</Text>
+  </KeyboardScreen>
+);
+const paddingOf = (testID: string) =>
+  Number(StyleSheet.flatten(screen.getByTestId(testID).props.style).paddingBottom ?? 0);
+
+/** What the phone does after the padding of the outer view has changed. */
+const layOut = async () => {
+  const height = screenHeight - top - paddingOf('safe-area');
+  await fireEvent(screen.getByTestId('keyboard-space'), 'layout', {
+    persist: () => {},
+    nativeEvent: { layout: { x: 0, y: top, width: 400, height } },
   });
-const emit = (name: string) => act(async () => void DeviceEventEmitter.emit(name, keyboard));
-const space = () => StyleSheet.flatten(screen.getByTestId('keyboard-space').props.style).paddingBottom;
+};
+/** From the bottom of the screen to the content. */
+const space = () => paddingOf('safe-area') + paddingOf('keyboard-space');
 
-beforeEach(() => {
+const setBottomInset = async (bottom: number) => {
+  mockInsets = { top, bottom };
+  await screen.rerender(page);
+  await layOut();
+};
+
+const showKeyboard = async () => {
+  const endCoordinates = {
+    screenX: 0,
+    screenY: screenHeight - keyboardHeight,
+    width: 400,
+    height: keyboardHeight - navigationBar,
+  };
+  await act(async () => void DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates }));
+  await layOut();
+};
+
+beforeEach(async () => {
   jest.replaceProperty(Platform, 'OS', 'android');
-  Dimensions.set({ window, screen: window });
+  mockInsets = { top, bottom: navigationBar };
+  await render(page);
+  await layOut();
 });
 afterEach(() => jest.restoreAllMocks());
 
-test('makes space for the keyboard when Android keeps the size of the screen', async () => {
-  await show(24);
-  await layout(836);
-  expect(space()).toBe(0);
-  await emit('keyboardDidShow');
-  expect(space()).toBe(316);
-  await emit('keyboardDidHide');
-  expect(space()).toBe(0);
+test('stays above the navigation bar without a keyboard', () => {
+  expect(space()).toBe(navigationBar);
 });
 
-test('adds nothing when Android has already made the screen shorter', async () => {
-  await show(0);
-  await layout(520);
-  await emit('keyboardDidShow');
-  expect(space()).toBe(0);
+test('ends at the keyboard', async () => {
+  await showKeyboard();
+  expect(space()).toBe(keyboardHeight);
 });
+
+test.each(['before', 'after'])(
+  'ends at the keyboard when the safe area grows with it, %s it is reported',
+  async (order) => {
+    if (order === 'before') await setBottomInset(keyboardHeight);
+    await showKeyboard();
+    if (order === 'after') await setBottomInset(keyboardHeight);
+    expect(space()).toBe(keyboardHeight);
+
+    await act(async () => void DeviceEventEmitter.emit('keyboardDidHide', {}));
+    await setBottomInset(navigationBar);
+    expect(space()).toBe(navigationBar);
+  },
+);

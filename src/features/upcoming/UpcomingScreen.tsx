@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -18,6 +18,7 @@ import { useDates } from '@/i18n/useDates';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
+import { OfflineBanner } from '@/ui/OfflineBanner';
 import { ScreenHeader } from '@/ui/ScreenHeader';
 import { useReducedMotion } from '@/ui/useReducedMotion';
 
@@ -39,13 +40,15 @@ export const UpcomingScreen = () => {
   const reducedMotion = useReducedMotion();
   const today = useToday();
   const {
-    data,
-    isError,
-    isFetchingNextPage,
-    isFetchNextPageError,
-    hasNextPage,
-    fetchNextPage,
+    events,
+    onlySaved,
+    isFetching,
+    updateFailed,
+    moreFailed,
+    hasMore,
     refetch,
+    loadMore,
+    retryMore,
   } = useUpcoming(today);
 
   const list = useRef<FlatList<ListItem>>(null);
@@ -53,7 +56,7 @@ export const UpcomingScreen = () => {
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
 
-  const timeline = useMemo(() => buildTimeline(data ?? [], today), [data, today]);
+  const timeline = useMemo(() => buildTimeline(events ?? [], today), [events, today]);
   const items = useMemo(() => toListItems(timeline), [timeline]);
   const headerMonth = items.find(({ key }) => key === firstKey)?.headerMonth;
 
@@ -79,15 +82,25 @@ export const UpcomingScreen = () => {
     setRefreshing(false);
   };
 
-  const loadMore = () => {
-    if (hasNextPage && !isFetchingNextPage && !isFetchNextPageError) fetchNextPage();
+  // Rows on screen stay in place when something appears above them, which would hide the banner from
+  // someone at the top of the list. They see it, unless they have opened a row.
+  const offset = useRef(0);
+  const revealBanner = useRef(false);
+  useLayoutEffect(() => {
+    revealBanner.current = updateFailed && offset.current <= 0;
+  }, [updateFailed]);
+  const showBanner = () => {
+    if (!revealBanner.current) return;
+    revealBanner.current = false;
+    if (openIds.size === 0) list.current?.scrollToOffset({ offset: 0, animated: false });
   };
 
-  if (!data) {
+  // A saved list where every event has ended is the same as no saved list.
+  if (!events || (items.length === 0 && (onlySaved || updateFailed))) {
     return (
       <>
         <ScreenHeader title={t('nav_upcoming')} />
-        {isError ? <LoadError onRetry={refetch} /> : <Skeleton />}
+        {updateFailed && !isFetching ? <LoadError onRetry={refetch} /> : <Skeleton />}
       </>
     );
   }
@@ -149,6 +162,7 @@ export const UpcomingScreen = () => {
       />
       <FlatList
         ref={list}
+        testID="upcoming"
         style={styles.list}
         data={items}
         extraData={openIds}
@@ -158,6 +172,9 @@ export const UpcomingScreen = () => {
         onViewableItemsChanged={onViewableItemsChanged}
         // Keeps the rows on screen in place when new data changes what is above them.
         maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+        onScroll={({ nativeEvent }) => {
+          offset.current = nativeEvent.contentOffset.y;
+        }}
         onEndReached={loadMore}
         onEndReachedThreshold={400 / height}
         refreshControl={
@@ -169,10 +186,15 @@ export const UpcomingScreen = () => {
             progressBackgroundColor={colors.quiet}
           />
         }
+        ListHeaderComponent={
+          <View onLayout={showBanner}>
+            {updateFailed && <OfflineBanner onRetry={refetch} busy={isFetching} />}
+          </View>
+        }
         ListFooterComponent={
           <Footer
-            state={isFetchNextPageError ? 'failed' : hasNextPage ? 'loading' : 'end'}
-            onRetry={fetchNextPage}
+            state={!hasMore ? 'end' : moreFailed || updateFailed ? 'failed' : 'loading'}
+            onRetry={updateFailed ? refetch : retryMore}
           />
         }
       />

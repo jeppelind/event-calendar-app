@@ -1,8 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { queryClient } from '@/data/queryClient';
+import { phoneStorage } from '@/data/storage';
 import { UpcomingScreen } from '@/features/upcoming/UpcomingScreen';
 import i18n from '@/i18n';
 import { lightColors } from '@/theme/colors';
@@ -31,6 +33,7 @@ const open = async () => {
 const title = () => screen.getByRole('header', { name: /^(Idag|Pågående|Kommande)$/ });
 
 beforeEach(async () => {
+  phoneStorage.removeItem('saved-1-upcoming');
   queryClient.clear();
   queryClient.setDefaultOptions({ queries: { retry: false } });
   setDate(new Date(2026, 11, 29, 9));
@@ -122,4 +125,110 @@ test('the first fetch fails, and works when tried again', async () => {
   mockUpcoming([goat]);
   await fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
   expect(await screen.findByText('Gävlebocken')).toBeOnTheScreen();
+});
+
+describe('the saved list', () => {
+  const banner = () => screen.queryByText(/Du ser det som hämtades senast/);
+  const retry = () => fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
+  const restart = async () => {
+    await screen.unmount();
+    queryClient.clear();
+    await open();
+  };
+  // Enough for two pages, on consecutive days from 13 January.
+  const many = [goat].concat(
+    Array.from({ length: 28 }, (_, index) =>
+      testEvent(`Dag ${index}`, index < 19 ? `2027-01-${13 + index}` : `2027-02-0${index - 18}`),
+    ),
+  );
+
+  test('shows offline, with the days worked out again and ended events gone', async () => {
+    mockUpcoming([goat, newYearsEve, knut]);
+    await open();
+    await screen.findByText('Dag 31 av 35');
+
+    setDate(new Date(2027, 0, 1, 9));
+    mockOffline();
+    await restart();
+    expect(screen.getByText('Dag 34 av 35')).toBeOnTheScreen();
+    expect(screen.getByText('Slutar imorgon')).toBeOnTheScreen();
+    expect(screen.getByText('Om 12 dagar, Temadag')).toBeOnTheScreen();
+    expect(screen.queryByText('Nyårsafton')).toBeNull();
+    await waitFor(() => expect(banner()).toBeOnTheScreen());
+
+    // The failed fetch left what was saved alone.
+    await restart();
+    expect(screen.getByText('Dag 34 av 35')).toBeOnTheScreen();
+    await waitFor(() => expect(banner()).toBeOnTheScreen());
+
+    mockUpcoming([goat, jazz]);
+    await retry();
+    expect(await screen.findByText('Jazzveckan')).toBeOnTheScreen();
+    expect(banner()).toBeNull();
+    expect(screen.queryByText('Tjugondag Knut')).toBeNull();
+  });
+
+  test('shows while it is updated, and more days wait until it has been', async () => {
+    mockUpcoming(many);
+    await open();
+    await screen.findByText('Gävlebocken');
+
+    let answer = () => {};
+    const calls = mockUpcoming(many);
+    const answerNow = globalThis.fetch;
+    globalThis.fetch = jest.fn(async (url: string, options: RequestInit) => {
+      await new Promise<void>((resolve) => (answer = resolve));
+      return answerNow(url, options);
+    }) as never;
+    await restart();
+    expect(screen.getByText('Gävlebocken')).toBeOnTheScreen();
+    expect(banner()).toBeNull();
+    await fireEvent(screen.getByTestId('upcoming'), 'endReached');
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+
+    globalThis.fetch = answerNow;
+    await act(async () => answer());
+    await waitFor(() => expect(calls.map((call) => call.startIndex)).toEqual([0, 25]));
+  });
+
+  test('is not used when every event in it has ended', async () => {
+    mockUpcoming([goat]);
+    await open();
+    await screen.findByText('Gävlebocken');
+
+    setDate(new Date(2027, 5, 1, 9));
+    mockOffline();
+    await restart();
+    expect(await screen.findByText('Det gick inte att hämta evenemangen')).toBeOnTheScreen();
+  });
+
+  test('more days fail, and work when tried again', async () => {
+    mockUpcoming(many);
+    await open();
+    await screen.findByText('Gävlebocken');
+    mockOffline();
+    await fireEvent(screen.getByTestId('upcoming'), 'endReached');
+    expect(await screen.findByText('Det gick inte att hämta fler dagar')).toBeOnTheScreen();
+    expect(banner()).toBeNull();
+    expect(screen.getByText('Gävlebocken')).toBeOnTheScreen();
+
+    mockUpcoming(many);
+    await retry();
+    expect(await screen.findByText('Inga fler evenemang just nu')).toBeOnTheScreen();
+  });
+
+  test('a new day while the app is open', async () => {
+    const onChange = jest.spyOn(AppState, 'addEventListener').mockClear();
+    mockUpcoming([goat, newYearsEve]);
+    await open();
+    await screen.findByText('Dag 31 av 35');
+
+    setDate(new Date(2027, 0, 2, 0, 0, 1));
+    const calls = mockUpcoming([goat]);
+    await act(async () => onChange.mock.calls.forEach(([, listener]) => listener('active')));
+    expect(screen.getByText('Sista dagen')).toBeOnTheScreen();
+    expect(screen.queryByText('Nyårsafton')).toBeNull();
+    await waitFor(() => expect(calls.at(-1)?.today).toBe('2027-01-02'));
+    onChange.mockRestore();
+  });
 });

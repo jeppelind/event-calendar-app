@@ -1,13 +1,23 @@
+import { partsOf } from '@/domain/days';
 import type { CalendarEvent } from '@/domain/event';
 
-/** Answers getUpcomingEvents with pages from the list, as the API does. Returns the calls. */
-export const mockUpcoming = (events: CalendarEvent[]) => {
+/** Answers as the API does, from the list. Returns the calls for upcoming events. */
+export const mockApi = (events: CalendarEvent[]) => {
   const calls: { startIndex: number; endIndex: number; today: string }[] = [];
   globalThis.fetch = jest.fn(async (_url: string, { body }: { body: string }) => {
-    const { variables } = JSON.parse(body);
+    const { query, variables } = JSON.parse(body);
+    const answer = (data: object) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    const years = events.map(({ startDay, endDay }) => [startDay, endDay].map((day) => partsOf(day).year));
+    if (query.includes('getEventYears')) {
+      return answer({ getEventYears: [...new Set(years.flat())].sort() });
+    }
+    if (query.includes('getEventsByYear')) {
+      const touches = (_: unknown, i: number) =>
+        years[i][0] <= variables.year && variables.year <= years[i][1];
+      return answer({ getEventsByYear: events.filter(touches) });
+    }
     calls.push(variables);
-    const page = events.slice(variables.startIndex, variables.endIndex);
-    return { ok: true, status: 200, json: async () => ({ data: { getUpcomingEvents: page } }) };
+    return answer({ getUpcomingEvents: events.slice(variables.startIndex, variables.endIndex) });
   }) as never;
   return calls;
 };

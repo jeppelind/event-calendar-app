@@ -9,23 +9,6 @@ import { useAnnounce } from '@/ui/useAnnounce';
 
 type Props = { onRetry: () => void };
 
-/** Nothing has been fetched, and the first fetch failed. */
-export const LoadError = ({ onRetry }: Props) => {
-  const { t } = useTranslation();
-  useAnnounce(`${t('error_events')}. ${t('error_hint')}`);
-  return (
-    <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.full}>
-      <AppText variant="messageHeading" style={styles.centered}>
-        {t('error_events')}
-      </AppText>
-      <AppText variant="description" style={[styles.centered, styles.hint]}>
-        {t('error_hint')}
-      </AppText>
-      <Button label={t('retry')} onPress={onRetry} />
-    </View>
-  );
-};
-
 /** The list is there, but more of it couldn't be fetched. */
 export const LoadMoreError = ({ onRetry }: Props) => {
   const { t } = useTranslation();
@@ -44,8 +27,5 @@ export const LoadMoreError = ({ onRetry }: Props) => {
 };
 
 const styles = StyleSheet.create({
-  full: { paddingTop: 150, paddingHorizontal: 32, alignItems: 'center' },
-  centered: { textAlign: 'center' },
-  hint: { marginTop: 12, marginBottom: 22 },
   more: { marginTop: 26, padding: layout.sideMargin, gap: 14, alignItems: 'flex-start' },
 });

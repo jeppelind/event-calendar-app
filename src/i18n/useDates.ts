@@ -21,6 +21,7 @@ const createDates = (t: TFunction, language: LanguageCode) => {
   };
   const full = format({ weekday: 'long', day: 'numeric', month: 'long' });
   const month = format({ month: 'long' });
+  const dayAndMonth = format({ day: 'numeric', month: 'long' });
   const monthAndYear = format({ month: 'long', year: 'numeric' });
   const shortMonth = (number: number) => t(`month_short_${number}` as 'month_short_1');
 
@@ -79,6 +80,15 @@ const createDates = (t: TFunction, language: LanguageCode) => {
       t('card_date', { date: eventDate(event), year: partsOf(event.endDay).year }),
     /** "Imorgon" */
     timeLeft: (event: CalendarEvent, today: Day) => phrase(timeLeft(event, today)),
+    /** "11 maj" */
+    dayAndMonth: (day: Day) => {
+      const parts = partsOf(day);
+      return dayAndMonth(parts.year, parts.month, parts.date);
+    },
+    /** "maj", for use within a sentence. */
+    monthName: (year: number, number: number) => month(year, number),
+    /** "maj" */
+    shortMonth,
     /** "sön" */
     weekday: (day: Day) => t(`weekday_short_${weekdayOf(day)}` as 'weekday_short_0'),
     /** "Mars", or "Januari 2027" */

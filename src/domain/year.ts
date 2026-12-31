@@ -34,10 +34,9 @@ export const eventsInYear = (events: readonly CalendarEvent[], year: number) =>
 /** The number of events on each filter (spec 6.2). */
 export const countByCategory = (events: readonly CalendarEvent[], year: number) => {
   const found = eventsInYear(events, year).map(categoryOf);
-  return categories.map((category) => ({
-    category,
-    count: found.filter((other) => other === category).length,
-  }));
+  return Object.fromEntries(
+    categories.map((category) => [category, found.filter((other) => other === category).length]),
+  ) as Record<CategoryKey, number>;
 };
 
 /** Twelve months with a mark for each day (spec 6.3 and 6.4). */

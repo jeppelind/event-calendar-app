@@ -67,3 +67,26 @@ export const fetchUpcoming = async (
   );
   return toEvents(getUpcomingEvents ?? []);
 };
+
+export const fetchYear = async (year: number, signal?: AbortSignal) => {
+  const { getEventsByYear } = await request<{ getEventsByYear: (ApiEvent | null)[] }>(
+    `query Year($year: Int!) {
+      getEventsByYear(year: $year) {
+        ${eventFields}
+      }
+    }`,
+    { year },
+    signal,
+  );
+  return toEvents(getEventsByYear);
+};
+
+/** Every year that has an event, lowest first. */
+export const fetchYears = async (signal?: AbortSignal) => {
+  const { getEventYears } = await request<{ getEventYears: number[] }>(
+    'query Years { getEventYears }',
+    {},
+    signal,
+  );
+  return getEventYears;
+};

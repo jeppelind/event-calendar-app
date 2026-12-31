@@ -11,15 +11,18 @@ type Props = {
   /** Spoken, because the button has no text. */
   label: string;
   onPress: () => void;
+  disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-export const IconButton = ({ icon, size, strokeWidth, label, onPress, style }: Props) => (
+export const IconButton = ({ icon, size, strokeWidth, label, onPress, disabled = false, style }: Props) => (
   <Pressable
     accessibilityRole="button"
     accessibilityLabel={label}
+    accessibilityState={{ disabled }}
+    disabled={disabled}
     onPress={onPress}
-    style={({ pressed }) => [styles.button, style, pressed && styles.pressed]}
+    style={({ pressed }) => [styles.button, style, pressed && styles.pressed, disabled && styles.disabled]}
   >
     <Icon name={icon} size={size} strokeWidth={strokeWidth} />
   </Pressable>
@@ -33,4 +36,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pressed: { opacity: 0.5 },
+  disabled: { opacity: 0.3 },
 });

@@ -306,6 +306,14 @@ Tapping a month opens its events right below it, using the same rows as in Komma
 - With a filter on, it says "Inget i den kategorin i juli."
 - Changing year closes all months.
 
+Added in phase 6, for Jesse to approve:
+
+- The filters show in every year as soon as any fetched event, in any year or in Kommande, has a category. A year without categorised events then shows zeros instead of losing its filters.
+- A filter stays on when the year changes.
+- A row that is opened in one month stays closed in the other months the event is listed in.
+- A day is 10 wide at 390, less on narrower screens or with larger text, and at most 14 on wider ones.
+- On a day split into two halves, a yellow half keeps its dark ring in light mode.
+
 ---
 
 ## 7. Sharing
@@ -398,6 +406,8 @@ Update at midnight if the app is open.
 | Loading, year saved | The saved year at once, updated when the new data arrives |
 | Offline, year saved | The year, with the same banner as Kommande below the filters |
 | Offline, year not saved | The error text below the header, without filters. The arrows still work |
+
+Added in phase 6, for Jesse to approve: months can't be opened while a year that isn't saved is loading. The list of years with events is saved too, so the arrows know where to stop without a connection.
 
 ---
 

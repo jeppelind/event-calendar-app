@@ -8,7 +8,7 @@ import { phoneStorage } from '@/data/storage';
 import { UpcomingScreen } from '@/features/upcoming/UpcomingScreen';
 import i18n from '@/i18n';
 import { lightColors } from '@/theme/colors';
-import { mockOffline, mockUpcoming, setDate } from '@/testing/mockApi';
+import { mockOffline, mockApi, setDate } from '@/testing/mockApi';
 import { testEvent } from '@/testing/testEvent';
 
 const goat = { ...testEvent('Gävlebocken', '2026-11-29', '2027-01-02'), description: 'En bock.' };
@@ -46,7 +46,7 @@ afterEach(() => {
 });
 
 test('an ongoing event, and the next one after it', async () => {
-  const calls = mockUpcoming([goat, newYearsEve, knut]);
+  const calls = mockApi([goat, newYearsEve, knut]);
   await open();
   expect(await screen.findByText('Dag 31 av 35')).toBeOnTheScreen();
   expect(title()).toHaveTextContent('Pågående');
@@ -61,7 +61,7 @@ test('an ongoing event, and the next one after it', async () => {
 
 test('a one-day event today shows its description at once, and no bar or day count', async () => {
   setDate(new Date(2026, 11, 31, 23, 59));
-  mockUpcoming([newYearsEve]);
+  mockApi([newYearsEve]);
   await open();
   expect(await screen.findByText('Torsdag 31 december')).toBeOnTheScreen();
   expect(title()).toHaveTextContent('Idag');
@@ -70,7 +70,7 @@ test('a one-day event today shows its description at once, and no bar or day cou
 });
 
 test('nothing ongoing: the next event gets the block', async () => {
-  mockUpcoming([knut, jazz]);
+  mockApi([knut, jazz]);
   await open();
   expect(await screen.findByText('Onsdag 13 januari')).toBeOnTheScreen();
   expect(title()).toHaveTextContent('Kommande');
@@ -79,7 +79,7 @@ test('nothing ongoing: the next event gets the block', async () => {
 });
 
 test('rows stay open when another is opened', async () => {
-  mockUpcoming([goat, { ...newYearsEve }, jazz]);
+  mockApi([goat, { ...newYearsEve }, jazz]);
   await open();
   const eve = await screen.findByRole('button', { name: /Nyårsafton/ });
   expect(eve).toBeCollapsed();
@@ -98,7 +98,7 @@ test('rows stay open when another is opened', async () => {
 });
 
 test('without categories every row is green and has no category name', async () => {
-  mockUpcoming([goat, { ...jazz, category: 'teater' }]);
+  mockApi([goat, { ...jazz, category: 'teater' }]);
   await open();
   await screen.findByText('Om 32 dagar, 30 jan–3 feb');
   const { ovrigt } = lightColors.category;
@@ -112,7 +112,7 @@ test('without categories every row is green and has no category name', async () 
 });
 
 test('an answer without events', async () => {
-  mockUpcoming([]);
+  mockApi([]);
   await open();
   expect(await screen.findByText('Inga fler evenemang just nu')).toBeOnTheScreen();
   expect(title()).toHaveTextContent('Kommande');
@@ -122,7 +122,7 @@ test('the first fetch fails, and works when tried again', async () => {
   mockOffline();
   await open();
   expect(await screen.findByText('Det gick inte att hämta evenemangen')).toBeOnTheScreen();
-  mockUpcoming([goat]);
+  mockApi([goat]);
   await fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
   expect(await screen.findByText('Gävlebocken')).toBeOnTheScreen();
 });
@@ -143,7 +143,7 @@ describe('the saved list', () => {
   );
 
   test('shows offline, with the days worked out again and ended events gone', async () => {
-    mockUpcoming([goat, newYearsEve, knut]);
+    mockApi([goat, newYearsEve, knut]);
     await open();
     await screen.findByText('Dag 31 av 35');
 
@@ -161,7 +161,7 @@ describe('the saved list', () => {
     expect(screen.getByText('Dag 34 av 35')).toBeOnTheScreen();
     await waitFor(() => expect(banner()).toBeOnTheScreen());
 
-    mockUpcoming([goat, jazz]);
+    mockApi([goat, jazz]);
     await retry();
     expect(await screen.findByText('Jazzveckan')).toBeOnTheScreen();
     expect(banner()).toBeNull();
@@ -169,12 +169,12 @@ describe('the saved list', () => {
   });
 
   test('shows while it is updated, and more days wait until it has been', async () => {
-    mockUpcoming(many);
+    mockApi(many);
     await open();
     await screen.findByText('Gävlebocken');
 
     let answer = () => {};
-    const calls = mockUpcoming(many);
+    const calls = mockApi(many);
     const answerNow = globalThis.fetch;
     globalThis.fetch = jest.fn(async (url: string, options: RequestInit) => {
       await new Promise<void>((resolve) => (answer = resolve));
@@ -192,7 +192,7 @@ describe('the saved list', () => {
   });
 
   test('is not used when every event in it has ended', async () => {
-    mockUpcoming([goat]);
+    mockApi([goat]);
     await open();
     await screen.findByText('Gävlebocken');
 
@@ -203,7 +203,7 @@ describe('the saved list', () => {
   });
 
   test('more days fail, and work when tried again', async () => {
-    mockUpcoming(many);
+    mockApi(many);
     await open();
     await screen.findByText('Gävlebocken');
     mockOffline();
@@ -212,19 +212,19 @@ describe('the saved list', () => {
     expect(banner()).toBeNull();
     expect(screen.getByText('Gävlebocken')).toBeOnTheScreen();
 
-    mockUpcoming(many);
+    mockApi(many);
     await retry();
     expect(await screen.findByText('Inga fler evenemang just nu')).toBeOnTheScreen();
   });
 
   test('a new day while the app is open', async () => {
     const onChange = jest.spyOn(AppState, 'addEventListener').mockClear();
-    mockUpcoming([goat, newYearsEve]);
+    mockApi([goat, newYearsEve]);
     await open();
     await screen.findByText('Dag 31 av 35');
 
     setDate(new Date(2027, 0, 2, 0, 0, 1));
-    const calls = mockUpcoming([goat]);
+    const calls = mockApi([goat]);
     await act(async () => onChange.mock.calls.forEach(([, listener]) => listener('active')));
     expect(screen.getByText('Sista dagen')).toBeOnTheScreen();
     expect(screen.queryByText('Nyårsafton')).toBeNull();

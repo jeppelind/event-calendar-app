@@ -92,14 +92,14 @@ test('an open month lists events from an earlier month first, dated the 1st', ()
 });
 
 test('the numbers on the filters', () => {
-  expect(countByCategory([...events, testEvent('okänd', '2027-06-01', '2027-06-01', 'teater')], 2027)).toEqual([
-    { category: 'musik', count: 1 },
-    { category: 'sport', count: 0 },
-    { category: 'noje', count: 0 },
-    { category: 'temadag', count: 1 },
-    { category: 'arsdag', count: 0 },
-    { category: 'ovrigt', count: 3 },
-  ]);
+  expect(countByCategory([...events, testEvent('okänd', '2027-06-01', '2027-06-01', 'teater')], 2027)).toEqual({
+    musik: 1,
+    sport: 0,
+    noje: 0,
+    temadag: 1,
+    arsdag: 0,
+    ovrigt: 3,
+  });
 });
 
 test('the arrows pass through years without events and stop at the ends', () => {

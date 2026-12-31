@@ -1,4 +1,5 @@
 import { darkColors, lightColors, trackOpacity, type Colors } from './colors';
+import { mix } from './mix';
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5]
@@ -43,4 +44,9 @@ describe.each<[string, Colors]>([
     expect(contrast(category.bar ?? category.next, track)).toBeGreaterThanOrEqual(3);
     expect(contrast(category.barStripe ?? category.row, track)).toBeGreaterThanOrEqual(3);
   });
+});
+
+test('a mixed colour looks like the first one at that opacity', () => {
+  expect(mix('#000000', '#ffffff', 0.4)).toBe('#999999');
+  expect(mix('#ffd02b', '#123456', 1)).toBe('#ffd02b');
 });

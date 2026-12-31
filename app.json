@@ -23,8 +23,13 @@
         "backgroundColor": "#1c5885"
       },
       "package": "com.jeppelind.evenemangskalendern",
-      "versionCode": 7,
-      "permissions": []
+      "versionCode": 8,
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -39,7 +44,10 @@
       ],
       [
         "expo-calendar",
-        { "calendarPermission": "Saves the events you choose, and opens them in your calendar." }
+        {
+          "calendarPermission": "Saves the events you choose, and opens them in your calendar.",
+          "remindersPermission": false
+        }
       ],
       ["expo-secure-store", { "faceIDPermission": false }]
     ],

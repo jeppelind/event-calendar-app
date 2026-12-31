@@ -11,6 +11,11 @@ const paths = {
   check: 'M5 12.5l4.5 4.5L19 7',
   upcoming: 'M4 5h16M4 10h16v5H4zM4 20h16',
   year: 'M5 6h.01M12 6h.01M19 6h.01M5 12h.01M12 12h.01M19 12h.01M5 18h.01M12 18h.01M19 18h.01',
+  calendarAdd: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M12 12.5v5M9.5 15h5',
+  calendarSaved: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2.2 2.2 4-4.2',
+  share: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',
+  copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
+  close: 'M6 6l12 12M18 6L6 18',
 } as const;
 
 export type IconName = keyof typeof paths;

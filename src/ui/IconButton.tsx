@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { layout } from '@/theme/layout';
 
@@ -11,14 +11,15 @@ type Props = {
   /** Spoken, because the button has no text. */
   label: string;
   onPress: () => void;
+  style?: StyleProp<ViewStyle>;
 };
 
-export const IconButton = ({ icon, size, strokeWidth, label, onPress }: Props) => (
+export const IconButton = ({ icon, size, strokeWidth, label, onPress, style }: Props) => (
   <Pressable
     accessibilityRole="button"
     accessibilityLabel={label}
     onPress={onPress}
-    style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+    style={({ pressed }) => [styles.button, style, pressed && styles.pressed]}
   >
     <Icon name={icon} size={size} strokeWidth={strokeWidth} />
   </Pressable>

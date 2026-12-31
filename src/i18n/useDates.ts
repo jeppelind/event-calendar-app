@@ -74,6 +74,9 @@ const createDates = (t: TFunction, language: LanguageCode) => {
     fullDate,
     shortRange,
     eventDate,
+    /** "Söndag 14 mars 2027", or "29 december till 2 januari 2027" with the year it ends. */
+    dateAndYear: (event: CalendarEvent) =>
+      t('card_date', { date: eventDate(event), year: partsOf(event.endDay).year }),
     /** "Imorgon" */
     timeLeft: (event: CalendarEvent, today: Day) => phrase(timeLeft(event, today)),
     /** "sön" */

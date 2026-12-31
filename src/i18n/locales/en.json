@@ -75,7 +75,6 @@
   "cat_anniversary": "Anniversary",
   "cat_anniversary_plural": "Anniversaries",
   "cat_other_plural": "Other",
-  "date_and_time_left": "{{date}}. {{time}}.",
   "range_within": "{{start}}–{{end}} {{month}}",
   "range_across": "{{start}} {{startMonth}}–{{end}} {{endMonth}}",
   "range_long_within": "{{start}} to {{end}} {{month}}",

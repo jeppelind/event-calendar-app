@@ -84,8 +84,9 @@ test('rows stay open when another is opened', async () => {
 
   await fireEvent.press(eve);
   await fireEvent.press(screen.getByRole('button', { name: /Jazzveckan/ }));
-  expect(screen.getByText('Torsdag 31 december. Om 2 dagar.')).toBeOnTheScreen();
-  expect(screen.getByText('30 januari till 3 februari. Om 32 dagar.')).toBeOnTheScreen();
+  // The next event has its time left on the row already, so it isn't repeated.
+  expect(screen.getAllByText(/Om 2 dagar/)).toHaveLength(1);
+  expect(screen.getByText('Om 32 dagar')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: /Nyårsafton/ })).toBeExpanded();
 
   await fireEvent.press(screen.getByRole('button', { name: /Nyårsafton/ }));

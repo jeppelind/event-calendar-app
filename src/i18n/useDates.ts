@@ -76,9 +76,6 @@ const createDates = (t: TFunction, language: LanguageCode) => {
     eventDate,
     /** "Imorgon" */
     timeLeft: (event: CalendarEvent, today: Day) => phrase(timeLeft(event, today)),
-    /** "Söndag 14 mars. Om 75 dagar." */
-    dateAndLeft: (event: CalendarEvent, today: Day) =>
-      t('date_and_time_left', { date: eventDate(event), time: phrase(timeLeft(event, today)) }),
     /** "sön" */
     weekday: (day: Day) => t(`weekday_short_${weekdayOf(day)}` as 'weekday_short_0'),
     /** "Mars", or "Januari 2027" */

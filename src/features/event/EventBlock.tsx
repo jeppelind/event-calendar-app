@@ -11,6 +11,7 @@ import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
 
 import { Arrow } from './Arrow';
+import { ProgressBar } from './ProgressBar';
 
 type Props = {
   event: CalendarEvent;
@@ -48,7 +49,8 @@ const useBlockTexts = (event: CalendarEvent, today: Day) => {
 export const EventBlock = memo(function EventBlock({ event, today, open, onToggle }: Props) {
   const { colors } = useTheme();
   const { leading, trailing, share } = useBlockTexts(event, today);
-  const { strong, onStrong } = colors.category[categoryOf(event)];
+  const categoryColors = colors.category[categoryOf(event)];
+  const { strong, onStrong } = categoryColors;
   const isToday = isOngoing(event, today) && isOneDay(event);
   const kind = isToday ? 'today' : share === undefined ? 'next' : 'ongoing';
   const showsDescription = event.description !== '' && (isToday || open);
@@ -79,14 +81,7 @@ export const EventBlock = memo(function EventBlock({ event, today, open, onToggl
         >
           {event.name}
         </AppText>
-        {share !== undefined && (
-          <View style={styles.bar}>
-            <View style={[styles.track, { backgroundColor: onStrong }]} />
-            <View
-              style={[styles.progress, { backgroundColor: onStrong, width: `${share * 100}%` }]}
-            />
-          </View>
-        )}
+        {share !== undefined && <ProgressBar share={share} colors={categoryColors} />}
       </Pressable>
       {showsDescription && (
         <AppText
@@ -121,9 +116,6 @@ const styles = StyleSheet.create({
   today: { marginTop: 44 },
   next: { marginTop: 40 },
   ongoing: { marginTop: 18 },
-  bar: { height: 10, borderRadius: 5, overflow: 'hidden', marginTop: 16 },
-  track: { ...StyleSheet.absoluteFill, opacity: 0.28 },
-  progress: { height: 10, borderRadius: 5 },
   todayDescription: { marginTop: 10 },
   description: { marginTop: 14 },
 });

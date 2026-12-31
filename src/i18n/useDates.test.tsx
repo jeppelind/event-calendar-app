@@ -25,17 +25,22 @@ test.each([
   expect(dates.shortRange(testEvent('b', '2027-04-28', '2027-05-03'))).toBe(across);
 });
 
-test('the date line in an open row', async () => {
+test('full dates and time left', async () => {
   const pi = testEvent('Pi-dagen', '2027-03-14');
   const jazz = testEvent('Jazzveckan', '2027-04-28', '2027-05-03');
   const flight = testEvent('Lindbergh', '2027-05-20', '2027-05-21');
 
   const sv = await datesIn('sv');
-  expect(sv.dateAndLeft(pi, '2026-12-29')).toBe('Söndag 14 mars. Om 75 dagar.');
-  expect(sv.dateAndLeft(jazz, '2027-04-27')).toBe('28 april till 3 maj. Imorgon.');
-  expect(sv.dateAndLeft(flight, '2027-05-20')).toBe('20 till 21 maj. Pågående.');
+  expect(sv.eventDate(pi)).toBe('Söndag 14 mars');
+  expect(sv.timeLeft(pi, '2026-12-29')).toBe('Om 75 dagar');
+  expect(sv.eventDate(jazz)).toBe('28 april till 3 maj');
+  expect(sv.timeLeft(jazz, '2027-04-27')).toBe('Imorgon');
+  expect(sv.eventDate(flight)).toBe('20 till 21 maj');
+  expect(sv.timeLeft(flight, '2027-05-20')).toBe('Pågående');
 
   const en = await datesIn('en');
-  expect(en.dateAndLeft(pi, '2026-12-29')).toBe('Sunday 14 March. In 75 days.');
-  expect(en.dateAndLeft(jazz, '2027-04-27')).toBe('28 April to 3 May. Tomorrow.');
+  expect(en.eventDate(pi)).toBe('Sunday 14 March');
+  expect(en.timeLeft(pi, '2026-12-29')).toBe('In 75 days');
+  expect(en.eventDate(jazz)).toBe('28 April to 3 May');
+  expect(en.timeLeft(jazz, '2027-04-27')).toBe('Tomorrow');
 });

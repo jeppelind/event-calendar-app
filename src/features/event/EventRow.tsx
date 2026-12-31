@@ -79,7 +79,8 @@ export const EventRow = memo(function EventRow({
       </Pressable>
       {open && (
         <View style={styles.open}>
-          <AppText variant="button">{dates.dateAndLeft(event, today)}</AppText>
+          {/* The date is on the row above, and so is the time left when this is the next event. */}
+          {!isNext && <AppText variant="button">{dates.timeLeft(event, today)}</AppText>}
           {event.description !== '' && (
             <AppText variant="description" accessibilityLanguage="sv" style={styles.description}>
               {event.description}

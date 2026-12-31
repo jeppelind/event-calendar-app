@@ -182,7 +182,7 @@ One-day events today come first, then longer events in order of start date.
 | Last day | "Sista dagen" | "Pågått i 35 dagar" | Full |
 
 - The "Idag" block shows the description straight away. Longer events show it when opened.
-- Bar: 10 high, radius 5. The track is the text colour at 28 %.
+- Bar: 14 high, radius 7, with diagonal stripes 8 wide. It uses the category's "next event" colour with stripes in its row colour. Sport in light mode uses `#6b5200` with stripes in `#463600`, because its own colours don't show on yellow. The track is the text colour at 15 %. Changed after Jesse's phone check on 31 December 2026, because a bar in the text colour looked dull.
 - Bar length = current day ÷ total days. Both the first and last day count.
 - Never show "Dag 1 av 1", "om 0 dagar" or "om 1 dagar".
 
@@ -221,11 +221,9 @@ All events on the next date get the "next event" colour.
 
 The row grows in place and shows:
 
-- Date and time left: "Söndag 14 mars. Om 75 dagar."
+- Time left: "Om 75 dagar". Not for the next event, which has it on the closed row (5.4). The date isn't repeated, because the closed row shows it (Jesse, 31 December 2026).
 - The description.
 - Two buttons: "Spara i kalender" (filled) and "Dela" (outline), 48 high.
-
-Longer events write the range out: "20 till 21 maj", "28 april till 3 maj".
 
 **Rows stay open until the user closes them.** Opening one never closes another. This is what keeps the tapped row still.
 
@@ -307,7 +305,7 @@ Tapping a month opens its events right below it, using the same rows as in Komma
 
 "Dela" opens a sheet from the bottom called "Dela dagen", with a preview of a card made by the app.
 
-- The card is 290 × 340 with a pattern in the category's colours. A white panel holds the date number, time left, name and full date.
+- The card is 290 × 340 with a pattern in the category's colours. A white panel holds the date number, time left, name and full date. Longer events write the range out: "20 till 21 maj", "28 april till 3 maj".
 - There are four patterns: rings, rays, waves and dots. An event always gets the same one, chosen from its `id`.
 - "Dela kortet" opens the phone's share menu with the card as an image.
 - The round button copies the event as text. Spoken label: "Kopiera som text".
@@ -582,7 +580,6 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `cat_theme_day`, `cat_theme_day_plural` | Temadag, Temadagar | Theme day, Theme days |
 | `cat_anniversary`, `cat_anniversary_plural` | Årsdag, Årsdagar | Anniversary, Anniversaries |
 | `cat_other_plural` | Övrigt | Other |
-| `date_and_time_left` | {date}. {time}. | {date}. {time}. |
 | `range_within` | {start}–{end} {month} | {start}–{end} {month} |
 | `range_across` | {start} {startMonth}–{end} {endMonth} | {start} {startMonth}–{end} {endMonth} |
 | `range_long_within` | {start} till {end} {month} | {start} to {end} {month} |
@@ -590,7 +587,7 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `month_short_1` to `month_short_12` | jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec | Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec |
 | `weekday_short_0` to `weekday_short_6` | mån, tis, ons, tor, fre, lör, sön | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
 
-The rows from `date_and_time_left` down were added in phase 3 and are drafts for Jesse to approve.
+The rows from `range_within` down were added in phase 3 and are drafts for Jesse to approve.
 
 ---
 

@@ -75,7 +75,6 @@
   "cat_anniversary": "Årsdag",
   "cat_anniversary_plural": "Årsdagar",
   "cat_other_plural": "Övrigt",
-  "date_and_time_left": "{{date}}. {{time}}.",
   "range_within": "{{start}}–{{end}} {{month}}",
   "range_across": "{{start}} {{startMonth}}–{{end}} {{endMonth}}",
   "range_long_within": "{{start}} till {{end}} {{month}}",

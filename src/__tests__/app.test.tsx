@@ -7,6 +7,7 @@ import { useSettings } from '@/data/settings';
 import { SettingsScreen } from '@/features/settings/SettingsScreen';
 import i18n from '@/i18n';
 import { darkColors, lightColors } from '@/theme/colors';
+import { mockUpcoming } from '@/testing/mockApi';
 
 jest.mock('expo-localization', () => ({
   ...jest.requireActual('expo-localization'),
@@ -29,6 +30,7 @@ const openSettings = async () => {
 
 beforeEach(async () => {
   phone({});
+  mockUpcoming([]);
   useSettings.setState({ appearance: 'system', language: 'system' });
   await act(() => i18n.changeLanguage('sv'));
 });

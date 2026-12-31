@@ -19,6 +19,7 @@ module.exports = defineConfig([
     files: ['src/**/*.{ts,tsx}'],
     rules: { 'no-restricted-syntax': ['error', noHexColours, noLeftOrRight] },
   },
+  { files: ['src/__tests__/**'], rules: { 'no-restricted-syntax': ['error', noHexColours] } },
   {
     files: ['src/theme/**'],
     rules: { 'no-restricted-syntax': ['error', noLeftOrRight] },

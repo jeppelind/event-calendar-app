@@ -582,6 +582,15 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `cat_theme_day`, `cat_theme_day_plural` | Temadag, Temadagar | Theme day, Theme days |
 | `cat_anniversary`, `cat_anniversary_plural` | Årsdag, Årsdagar | Anniversary, Anniversaries |
 | `cat_other_plural` | Övrigt | Other |
+| `date_and_time_left` | {date}. {time}. | {date}. {time}. |
+| `range_within` | {start}–{end} {month} | {start}–{end} {month} |
+| `range_across` | {start} {startMonth}–{end} {endMonth} | {start} {startMonth}–{end} {endMonth} |
+| `range_long_within` | {start} till {end} {month} | {start} to {end} {month} |
+| `range_long_across` | {start} {startMonth} till {end} {endMonth} | {start} {startMonth} to {end} {endMonth} |
+| `month_short_1` to `month_short_12` | jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec | Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec |
+| `weekday_short_0` to `weekday_short_6` | mån, tis, ons, tor, fre, lör, sön | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
+
+The rows from `date_and_time_left` down were added in phase 3 and are drafts for Jesse to approve.
 
 ---
 

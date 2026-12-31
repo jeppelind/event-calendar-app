@@ -7,4 +7,6 @@ export const layout = {
   menuTop: 8,
   menuBottom: 24,
   iconButton: 48,
+  /** Between coloured rows. */
+  rowGap: 3,
 } as const;

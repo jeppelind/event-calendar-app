@@ -1,6 +1,6 @@
 import { categoryOf, hasCategories } from './category';
 import { dateShape, progressOf, timeLeft } from './event';
-import { testEvent } from './testEvent';
+import { testEvent } from '@/testing/testEvent';
 
 describe('time left', () => {
   const event = testEvent('Pi-dagen', '2027-03-14');

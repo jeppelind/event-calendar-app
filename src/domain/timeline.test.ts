@@ -1,4 +1,4 @@
-import { testEvent } from './testEvent';
+import { testEvent } from '@/testing/testEvent';
 import { buildTimeline, type Timeline } from './timeline';
 
 const goat = testEvent('Gävlebocken', '2026-11-29', '2027-01-02');

@@ -2,25 +2,12 @@
   "expo": {
     "name": "Evenemangskalendern",
     "slug": "evenemangskalendern",
-    "version": "1.2.2",
+    "scheme": "evenemangskalendern",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#1c5885"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "assets/images/*"
-    ],
-    "platforms": [
-      "android",
-      "ios",
-      "web"
-    ],
+    "platforms": ["android", "ios"],
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.jeppelind.evenemangskalendern",
@@ -35,15 +22,21 @@
       "versionCode": 7,
       "permissions": []
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "userInterfaceStyle": "automatic",
     "plugins": [
-      "expo-font",
+      "expo-router",
       "expo-localization",
-      "expo-secure-store"
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "dark": { "backgroundColor": "#12161c" }
+        }
+      ]
     ],
+    "experiments": {
+      "typedRoutes": true
+    },
     "extra": {
       "eas": {
         "projectId": ""

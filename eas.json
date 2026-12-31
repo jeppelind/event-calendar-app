@@ -5,22 +5,24 @@
   "build": {
     "production": {
       "env": {
-        "ENDPOINT": "ApiEndpoint",
-        "TOKEN_READ": "ReadToken",
-        "ENTRY_FILE": "./src/index.tsx"
+        "EXPO_PUBLIC_ENDPOINT": "ApiEndpoint"
       }
     },
     "development": {
-      "extends": "production",
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_ENDPOINT": "https://evenemangskalendern-api-staging.azurewebsites.net"
+      }
     },
     "preview": {
-      "extends": "production",
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_ENDPOINT": "https://evenemangskalendern-api-staging.azurewebsites.net"
+      }
     },
     "local": {
-      "extends": "production",
+      "extends": "preview",
       "android": {
         "buildType": "apk"
       }

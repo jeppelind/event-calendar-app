@@ -1,0 +1,35 @@
+import { darkColors, lightColors, type Colors } from './colors';
+
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (a: string, b: string) => {
+  const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (high + 0.05) / (low + 0.05);
+};
+
+describe.each<[string, Colors]>([
+  ['light', lightColors],
+  ['dark', darkColors],
+])('%s colours', (_, colors) => {
+  // Spec 11: at least 4.5:1 for text. Spec 4.4 promises 5.3:1 for the pairs in its tables.
+  test('text is readable on every surface', () => {
+    [colors.background, colors.selected, colors.quiet, colors.sheet].forEach((surface) => {
+      expect(contrast(colors.text, surface)).toBeGreaterThanOrEqual(5.3);
+    });
+    expect(contrast(colors.textMuted, colors.background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.onOngoingButton, colors.ongoingButton)).toBeGreaterThanOrEqual(5.3);
+  });
+
+  test.each(Object.entries(colors.category))('%s', (_key, category) => {
+    expect(contrast(colors.text, category.row)).toBeGreaterThanOrEqual(5.3);
+    expect(contrast(colors.text, category.next)).toBeGreaterThanOrEqual(5.3);
+    expect(contrast(category.onStrong, category.strong)).toBeGreaterThanOrEqual(5.3);
+    // Dots need 3:1 against the background, with the ring where there is one.
+    expect(contrast(category.dotRing ?? category.dot, colors.background)).toBeGreaterThanOrEqual(3);
+  });
+});

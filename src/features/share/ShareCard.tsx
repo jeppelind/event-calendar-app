@@ -64,10 +64,11 @@ const styles = StyleSheet.create({
     minHeight: 340,
     borderRadius: 14,
     overflow: 'hidden',
-    padding: 14,
     justifyContent: 'flex-end',
   },
-  panel: { borderRadius: 10, paddingVertical: 16, paddingHorizontal: 18 },
+  // A margin here and not padding on the card. On phones a width of 100 % leaves out the padding, so
+  // the pattern would stop short of the edges.
+  panel: { margin: 14, borderRadius: 10, paddingVertical: 16, paddingHorizontal: 18 },
   top: {
     flexDirection: 'row',
     flexWrap: 'wrap',

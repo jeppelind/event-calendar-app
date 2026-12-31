@@ -28,7 +28,7 @@ const open = async () => {
     </QueryClientProvider>,
   );
 };
-const title = () => screen.getByRole('header', { name: /^(Idag|Pågår nu|Härnäst|Kommande)$/ });
+const title = () => screen.getByRole('header', { name: /^(Idag|Pågående|Kommande)$/ });
 
 beforeEach(async () => {
   queryClient.clear();
@@ -46,7 +46,7 @@ test('an ongoing event, and the next one after it', async () => {
   const calls = mockUpcoming([goat, newYearsEve, knut]);
   await open();
   expect(await screen.findByText('Dag 31 av 35')).toBeOnTheScreen();
-  expect(title()).toHaveTextContent('Pågår nu');
+  expect(title()).toHaveTextContent('Pågående');
   expect(screen.getByText('Slutar om 4 dagar')).toBeOnTheScreen();
   expect(screen.getByText('December 2026')).toBeOnTheScreen();
   expect(screen.getByText('Om 2 dagar')).toBeOnTheScreen();
@@ -70,7 +70,7 @@ test('nothing ongoing: the next event gets the block', async () => {
   mockUpcoming([knut, jazz]);
   await open();
   expect(await screen.findByText('Onsdag 13 januari')).toBeOnTheScreen();
-  expect(title()).toHaveTextContent('Härnäst');
+  expect(title()).toHaveTextContent('Kommande');
   expect(screen.getByText('Om 15 dagar')).toBeOnTheScreen();
   expect(screen.getByText('30 jan–3 feb, Musik')).toBeOnTheScreen();
 });

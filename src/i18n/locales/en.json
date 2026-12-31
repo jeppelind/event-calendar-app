@@ -54,7 +54,7 @@
   "month_empty_filter": "Nothing in that category in {{month}}.",
   "settings": "Settings",
   "appearance": "Appearance",
-  "theme_system": "Same as phone",
+  "theme_system": "System",
   "theme_light": "Light",
   "theme_dark": "Dark",
   "theme_system_text": "The app switches between light and dark when your phone does.",

@@ -74,7 +74,7 @@ const createDates = (t: TFunction, language: LanguageCode) => {
     fullDate,
     shortRange,
     eventDate,
-    /** "I morgon" */
+    /** "Imorgon" */
     timeLeft: (event: CalendarEvent, today: Day) => phrase(timeLeft(event, today)),
     /** "Söndag 14 mars. Om 75 dagar." */
     dateAndLeft: (event: CalendarEvent, today: Day) =>

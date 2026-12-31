@@ -32,8 +32,8 @@ test('the date line in an open row', async () => {
 
   const sv = await datesIn('sv');
   expect(sv.dateAndLeft(pi, '2026-12-29')).toBe('Söndag 14 mars. Om 75 dagar.');
-  expect(sv.dateAndLeft(jazz, '2027-04-27')).toBe('28 april till 3 maj. I morgon.');
-  expect(sv.dateAndLeft(flight, '2027-05-20')).toBe('20 till 21 maj. Pågår nu.');
+  expect(sv.dateAndLeft(jazz, '2027-04-27')).toBe('28 april till 3 maj. Imorgon.');
+  expect(sv.dateAndLeft(flight, '2027-05-20')).toBe('20 till 21 maj. Pågående.');
 
   const en = await datesIn('en');
   expect(en.dateAndLeft(pi, '2026-12-29')).toBe('Sunday 14 March. In 75 days.');

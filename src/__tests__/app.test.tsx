@@ -50,7 +50,7 @@ test('appearance changes at once', async () => {
   expect(title()).toHaveStyle({ color: lightColors.text });
   expect(
     within(screen.getByLabelText('Utseende')).getByRole('radio', { checked: true }),
-  ).toHaveAccessibleName('Som telefonen');
+  ).toHaveAccessibleName('System');
 
   await fireEvent.press(screen.getByRole('radio', { name: 'Mörkt' }));
   expect(title()).toHaveStyle({ color: darkColors.text });

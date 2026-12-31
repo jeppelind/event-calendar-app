@@ -75,15 +75,15 @@ Kommande and Året must use the same event row component.
 - All development uses staging: `https://evenemangskalendern-api-staging.azurewebsites.net`. GraphQL is at `/graphql` and sign-in at `/login`.
 - The address comes from `EXPO_PUBLIC_ENDPOINT`: in `.env` locally, and in the build profile in `eas.json`. Never write it in the code.
 - Development and preview builds use staging. Only the store build uses production, and only after Jesse has deployed the updated API there.
-- Staging has its own database with test data (confirmed by Jesse on 31 December 2026), so events may be created, changed and deleted there. Never do that in production.
-- Staging has only a few test events, fewer than one page. Use sample data to test loading more days.
+- Staging has its own database with test data, so adding, changing and deleting events there is safe. Never test changes against production.
+- Staging has 55 upcoming test events in three pages, and events from 2025 to 2030. Section 8 of the API spec lists which ones test what.
 
 ## Data
 
 - The app must look finished when no event has a category: all green, no category names, no filters.
 - An unknown or missing category counts as Övrigt. The app never guesses a category. Only a signed-in editor sets one.
 - Send values to GraphQL as variables, never by building them into the query text.
-- Treat an `errors` field in a response as a failure, even when the HTTP status is 200.
+- Treat an `errors` field in a response as a failure, even when the HTTP status is 200. Read it also when the status is 400, which an unknown category gives.
 - Saved lists and years never expire by age. A failed fetch must never remove or replace saved data.
 - Merge pages by event `id`, because positions shift when events end or are added.
 - Never change what version 1 depends on in the API.

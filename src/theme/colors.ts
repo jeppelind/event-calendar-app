@@ -1,7 +1,6 @@
-// Spec 4.2 to 4.5. The only file in the app that holds colour values.
+import type { CategoryKey } from '@/domain/category';
 
-/** The keys the API sends, plus `ovrigt` for events without a known category. */
-export type CategoryKey = 'ovrigt' | 'musik' | 'sport' | 'noje' | 'temadag' | 'arsdag';
+// Spec 4.2 to 4.5. The only file in the app that holds colour values.
 
 export type CategoryColors = {
   row: string;

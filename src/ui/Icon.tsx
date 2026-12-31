@@ -17,6 +17,10 @@ const paths = {
   calendarSaved: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2.2 2.2 4-4.2',
   share: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',
   copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
+  add: 'M12 5v14M5 12h14',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  delete: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5',
+  problem: 'M12 8v5M12 16.5h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
   close: 'M6 6l12 12M18 6L6 18',
 } as const;
 

@@ -40,7 +40,8 @@
       [
         "expo-calendar",
         { "calendarPermission": "Saves the events you choose, and opens them in your calendar." }
-      ]
+      ],
+      ["expo-secure-store", { "faceIDPermission": false }]
     ],
     "experiments": {
       "typedRoutes": true

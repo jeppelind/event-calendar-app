@@ -18,6 +18,7 @@ Rules for building version 2 of Evenemangskalendern, a React Native and Expo app
 - Version 2 is built on `v2`. Never commit to or merge into `master` before Jesse approves the release.
 - One branch and one pull request into `v2` per phase or smaller piece.
 - Never commit `.env` or a token. `.env.example` shows what `.env` holds. Everything built into the app can be read by others, so it holds no token at all. Reading the API needs none.
+- This repository is public. Never describe a weakness in the app or the API in a file, a commit message or a pull request. Tell Jesse instead.
 - npm is the package manager, and `package-lock.json` is the only lockfile.
 
 ## Commands

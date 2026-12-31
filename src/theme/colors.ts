@@ -24,6 +24,7 @@ export type Colors = {
   quiet: string;
   emptyDot: string;
   filteredDay: string;
+  fieldBorder: string;
   ongoingButton: string;
   onOngoingButton: string;
   sheet: string;
@@ -44,6 +45,7 @@ export const lightColors: Colors = {
   quiet: '#eceff2',
   emptyDot: '#bcc4ce',
   filteredDay: '#7d8896',
+  fieldBorder: '#7d8896',
   ongoingButton: '#c9ecd0',
   onOngoingButton: '#0f4423',
   sheet: white,
@@ -74,6 +76,7 @@ export const darkColors: Colors = {
   quiet: '#262d37',
   emptyDot: '#4d5866',
   filteredDay: '#8b96a5',
+  fieldBorder: '#8b96a5',
   ongoingButton: '#0f4423',
   onOngoingButton: white,
   sheet: '#1c222b',

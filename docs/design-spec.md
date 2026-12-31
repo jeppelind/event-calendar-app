@@ -185,6 +185,7 @@ One-day events today come first, then longer events in order of start date.
 - Bar: 14 high, radius 7, with diagonal stripes 8 wide. It uses the category's "next event" colour with stripes in its row colour. Sport in light mode uses `#6b5200` with stripes in `#463600`, because its own colours don't show on yellow. The track is the text colour at 15 %. Changed after Jesse's phone check on 31 December 2026, because a bar in the text colour looked dull.
 - Bar length = current day ÷ total days. Both the first and last day count.
 - Never show "Dag 1 av 1", "om 0 dagar" or "om 1 dagar".
+- A name with a word that is wider than the block is written smaller, so the word isn't split. This also goes for the block in 5.3 and the share card. It never gets smaller than the names in the list. Decided by Jesse on 31 December 2026.
 
 ### 5.3 Nothing ongoing
 

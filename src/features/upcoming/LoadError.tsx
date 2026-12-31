@@ -5,12 +5,14 @@ import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
 import { FilledButton } from '@/ui/FilledButton';
+import { useAnnounce } from '@/ui/useAnnounce';
 
 type Props = { onRetry: () => void };
 
 /** Nothing has been fetched, and the first fetch failed. */
 export const LoadError = ({ onRetry }: Props) => {
   const { t } = useTranslation();
+  useAnnounce(`${t('error_events')}. ${t('error_hint')}`);
   return (
     <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.full}>
       <AppText variant="messageHeading" style={styles.centered}>
@@ -28,6 +30,7 @@ export const LoadError = ({ onRetry }: Props) => {
 export const LoadMoreError = ({ onRetry }: Props) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  useAnnounce(t('error_more'));
   return (
     <View
       accessibilityRole="alert"

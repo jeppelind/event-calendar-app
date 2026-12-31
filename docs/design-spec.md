@@ -355,6 +355,12 @@ A list with one choice: "Som telefonen" (default), then every language the app h
 | Yes | Failed | The saved list with a banner at the top |
 | Any | More days failed | The list, with an error at the bottom |
 
+Added in phase 4, for Jesse to approve:
+
+- A saved list where every event has ended counts as no saved list.
+- More days are not fetched until the saved list has been updated, because positions have shifted since it was saved and events could be skipped. If the update failed, the end of the list shows the error for more days, and "Försök igen" there updates the whole list.
+- The banner scrolls with the list. It appears without moving rows that are on screen, except when the list is at the top and no row is open.
+
 ### 9.2 Texts
 
 | Case | Text | Button |

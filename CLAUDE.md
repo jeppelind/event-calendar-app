@@ -23,7 +23,8 @@ Rules for building version 2 of Evenemangskalendern, a React Native and Expo app
 ## Commands
 
 ```bash
-npm start            # Metro. Opens in Expo Go, or in a development build if one is installed
+npm start            # Metro, for Expo Go
+npm run start:dev    # Metro, for an installed development build
 npm run android      # build and run natively (also: npm run ios)
 npm run typecheck
 npm run lint

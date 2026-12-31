@@ -11,6 +11,9 @@ export type CategoryColors = {
   dot: string;
   /** Only where the dot needs a ring to stand out from the background. */
   dotRing?: string;
+  /** The progress bar and its stripes, only where `next` and `row` don't stand out on `strong`. */
+  bar?: string;
+  barStripe?: string;
 };
 
 export type Colors = {
@@ -29,6 +32,9 @@ export type Colors = {
 
 const ink = '#14181f';
 const white = '#ffffff';
+
+/** The part of a progress bar that is still to come, in the text colour (spec 5.2). */
+export const trackOpacity = 0.15;
 
 export const lightColors: Colors = {
   background: white,
@@ -51,6 +57,8 @@ export const lightColors: Colors = {
       onStrong: ink,
       dot: '#ffd02b',
       dotRing: '#6b5200',
+      bar: '#6b5200',
+      barStripe: '#463600',
     },
     noje: { row: '#fddfe2', next: '#f9b9c0', strong: '#701020', onStrong: white, dot: '#d62f47' },
     temadag: { row: '#ffe3c9', next: '#ffc894', strong: '#6b2800', onStrong: white, dot: '#e06a00' },

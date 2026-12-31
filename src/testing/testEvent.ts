@@ -1,4 +1,4 @@
-import type { CalendarEvent } from './event';
+import type { CalendarEvent } from '@/domain/event';
 
 /** An event for tests. Its id is its name, and it lasts one day unless an end is given. */
 export const testEvent = (

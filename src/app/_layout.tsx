@@ -5,12 +5,14 @@ import { InstrumentSans_500Medium } from '@expo-google-fonts/instrument-sans/500
 import { InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans/600SemiBold';
 import { InstrumentSans_700Bold } from '@expo-google-fonts/instrument-sans/700Bold';
 import { useFonts } from 'expo-font';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
+import { queryClient } from '@/data/queryClient';
 import { useAppLanguage } from '@/i18n/useAppLanguage';
 import { useTheme } from '@/theme/useTheme';
 
@@ -39,7 +41,7 @@ const RootLayout = () => {
   if (!ready) return null;
 
   return (
-    <>
+    <QueryClientProvider client={queryClient}>
       <StatusBar style={dark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
@@ -47,7 +49,7 @@ const RootLayout = () => {
           contentStyle: { backgroundColor: colors.background },
         }}
       />
-    </>
+    </QueryClientProvider>
   );
 };
 

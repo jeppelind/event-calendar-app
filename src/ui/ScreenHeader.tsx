@@ -1,21 +1,41 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { layout } from '@/theme/layout';
+import { useTheme } from '@/theme/useTheme';
 
+import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 import { ScreenTitle } from './ScreenTitle';
 
+type Props = {
+  title: string;
+  /** A button beside the gear. */
+  action?: { label: string; onPress: () => void };
+};
+
 /** The header of a view in the bottom menu: its title, and the gear to Inställningar. */
-export const ScreenHeader = ({ title }: { title: string }) => {
+export const ScreenHeader = ({ title, action }: Props) => {
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
   return (
     <View style={[styles.header, { paddingTop: top }]}>
       <ScreenTitle style={styles.title}>{title}</ScreenTitle>
+      {action && (
+        <Pressable
+          accessibilityRole="button"
+          onPress={action.onPress}
+          style={[styles.action, { backgroundColor: colors.ongoingButton }]}
+        >
+          <AppText variant="button" color={colors.onOngoingButton}>
+            {action.label}
+          </AppText>
+        </Pressable>
+      )}
       <IconButton
         icon="settings"
         size={25}
@@ -35,6 +55,13 @@ const styles = StyleSheet.create({
     paddingStart: layout.sideMargin,
     // The gear's touch area reaches into the margin, so the icon itself lines up with it.
     paddingEnd: layout.sideMargin - 12,
+  },
+  action: {
+    minHeight: 44,
+    borderRadius: 22,
+    paddingHorizontal: 16,
+    marginEnd: 4,
+    justifyContent: 'center',
   },
   title: { flex: 1, paddingVertical: 10 },
 });

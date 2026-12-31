@@ -160,8 +160,8 @@ Line icons on a 24 grid, stroke 2, round ends. Shown at 20 to 26. An icon-only b
 | Situation | Title |
 |---|---|
 | At the top, a one-day event is today | "Idag" |
-| At the top, only longer events are ongoing | "Pågår nu" |
-| At the top, nothing is ongoing | "Härnäst" |
+| At the top, only longer events are ongoing | "Pågående" |
+| At the top, nothing is ongoing | "Kommande" |
 | Scrolled past a month heading | That month, for example "Mars" |
 | First load, or first load failed | "Kommande" |
 
@@ -178,20 +178,20 @@ One-day events today come first, then longer events in order of start date.
 | One-day event today | "Idag" | "Torsdag 31 december" | No |
 | First day of a longer event | "Första dagen" | "Slutar om 10 dagar" | Yes |
 | In between | "Dag 4 av 11" | "Slutar om 7 dagar" | Yes |
-| Next to last day | "Dag 10 av 11" | "Slutar i morgon" | Yes |
+| Next to last day | "Dag 10 av 11" | "Slutar imorgon" | Yes |
 | Last day | "Sista dagen" | "Pågått i 35 dagar" | Full |
 
 - The "Idag" block shows the description straight away. Longer events show it when opened.
-- Bar: 10 high, radius 5. The track is the text colour at 28 %.
+- Bar: 14 high, radius 7, with diagonal stripes 8 wide. It uses the category's "next event" colour with stripes in its row colour. Sport in light mode uses `#6b5200` with stripes in `#463600`, because its own colours don't show on yellow. The track is the text colour at 15 %. Changed after Jesse's phone check on 31 December 2026, because a bar in the text colour looked dull.
 - Bar length = current day ÷ total days. Both the first and last day count.
 - Never show "Dag 1 av 1", "om 0 dagar" or "om 1 dagar".
 
 ### 5.3 Nothing ongoing
 
-The title is "Härnäst", and the next event gets a large block at the top.
+The title is "Kommande", and the next event gets a large block at the top.
 
 - If several events share the next date, each gets a block.
-- Left: the date, "Måndag 4 oktober". Right: "I morgon" or "Om 9 dagar". Name in 46, no bar.
+- Left: the date, "Måndag 4 oktober". Right: "Imorgon" or "Om 9 dagar". Name in 46, no bar.
 - The description shows when the block is opened.
 - These events are not repeated in the list below, which starts the day after.
 - There is no button beside the gear when scrolling, because nothing is ongoing.
@@ -209,7 +209,7 @@ From left to right:
 
 The line under the name holds these parts, in this order, separated by a comma and a space:
 
-1. Time left, only for the next event: "I morgon" or "Om 2 dagar".
+1. Time left, only for the next event: "Imorgon" or "Om 2 dagar".
 2. Date range, only for longer events: "20–21 maj", or "28 apr–3 maj" across two months.
 3. Category, if there is one: "Musik", "Sport", "Nöje", "Temadag" or "Årsdag". Övrigt is never written out.
 
@@ -221,11 +221,9 @@ All events on the next date get the "next event" colour.
 
 The row grows in place and shows:
 
-- Date and time left: "Söndag 14 mars. Om 75 dagar."
+- Time left: "Om 75 dagar". Not for the next event, which has it on the closed row (5.4). The date isn't repeated, because the closed row shows it (Jesse, 31 December 2026).
 - The description.
 - Two buttons: "Spara i kalender" (filled) and "Dela" (outline), 48 high.
-
-Longer events write the range out: "20 till 21 maj", "28 april till 3 maj".
 
 **Rows stay open until the user closes them.** Opening one never closes another. This is what keeps the tapped row still.
 
@@ -307,7 +305,7 @@ Tapping a month opens its events right below it, using the same rows as in Komma
 
 "Dela" opens a sheet from the bottom called "Dela dagen", with a preview of a card made by the app.
 
-- The card is 290 × 340 with a pattern in the category's colours. A white panel holds the date number, time left, name and full date.
+- The card is 290 × 340 with a pattern in the category's colours. A white panel holds the date number, time left, name and full date. Longer events write the range out: "20 till 21 maj", "28 april till 3 maj".
 - There are four patterns: rings, rays, waves and dots. An event always gets the same one, chosen from its `id`.
 - "Dela kortet" opens the phone's share menu with the card as an image.
 - The round button copies the event as text. Spoken label: "Kopiera som text".
@@ -326,7 +324,7 @@ Three previews to choose from. Both views follow the choice.
 
 | Choice | Explanation shown below |
 |---|---|
-| "Som telefonen" (default) | "Appen byter mellan ljust och mörkt när telefonen gör det." |
+| "System" (default) | "Appen byter mellan ljust och mörkt när telefonen gör det." |
 | "Ljust" | "Appen är alltid ljus." |
 | "Mörkt" | "Appen är alltid mörk." |
 
@@ -520,18 +518,18 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `nav_upcoming` | Kommande | Upcoming |
 | `nav_year` | Året | Year |
 | `title_today` | Idag | Today |
-| `title_ongoing` | Pågår nu | Happening now |
-| `title_next` | Härnäst | Up next |
+| `title_ongoing` | Pågående | Happening now |
+| `title_next` | Kommande | Up next |
 | `ongoing_count` (plural) | {n} pågår | {n} ongoing |
 | `day_first` | Första dagen | First day |
 | `day_last` | Sista dagen | Last day |
 | `day_of` | Dag {day} av {total} | Day {day} of {total} |
 | `ends_in` (plural) | Slutar om {n} dagar | Ends in {n} days |
-| `ends_tomorrow` | Slutar i morgon | Ends tomorrow |
+| `ends_tomorrow` | Slutar imorgon | Ends tomorrow |
 | `lasted` (plural) | Pågått i {n} dagar | On for {n} days |
 | `starts_in` (plural) | Om {n} dagar | In {n} days |
-| `starts_tomorrow` | I morgon | Tomorrow |
-| `is_past` | Har varit | Past |
+| `starts_tomorrow` | Imorgon | Tomorrow |
+| `is_past` | Tidigare | Past |
 | `empty_days` (plural, spoken) | {n} dagar utan evenemang | {n} days without events |
 | `month_summary` (plural, spoken) | {month}, {n} evenemang | {month}, {n} events |
 | `calendar_save` | Spara i kalender | Save to calendar |
@@ -566,7 +564,7 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `month_empty_filter` | Inget i den kategorin i {month}. | Nothing in that category in {month}. |
 | `settings` | Inställningar | Settings |
 | `appearance` | Utseende | Appearance |
-| `theme_system` | Som telefonen | Same as phone |
+| `theme_system` | System | System |
 | `theme_light` | Ljust | Light |
 | `theme_dark` | Mörkt | Dark |
 | `theme_system_text` | Appen byter mellan ljust och mörkt när telefonen gör det. | The app switches between light and dark when your phone does. |
@@ -582,6 +580,14 @@ Language names ("Svenska", "English") are not translated. The English is a draft
 | `cat_theme_day`, `cat_theme_day_plural` | Temadag, Temadagar | Theme day, Theme days |
 | `cat_anniversary`, `cat_anniversary_plural` | Årsdag, Årsdagar | Anniversary, Anniversaries |
 | `cat_other_plural` | Övrigt | Other |
+| `range_within` | {start}–{end} {month} | {start}–{end} {month} |
+| `range_across` | {start} {startMonth}–{end} {endMonth} | {start} {startMonth}–{end} {endMonth} |
+| `range_long_within` | {start} till {end} {month} | {start} to {end} {month} |
+| `range_long_across` | {start} {startMonth} till {end} {endMonth} | {start} {startMonth} to {end} {endMonth} |
+| `month_short_1` to `month_short_12` | jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec | Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec |
+| `weekday_short_0` to `weekday_short_6` | mån, tis, ons, tor, fre, lör, sön | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
+
+The rows from `range_within` down were added in phase 3 and are drafts for Jesse to approve.
 
 ---
 

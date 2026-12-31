@@ -9,3 +9,13 @@ export const categoryNames = {
   arsdag: 'cat_anniversary',
   ovrigt: undefined,
 } as const satisfies Record<CategoryKey, string | undefined>;
+
+/** On the filters in Året. */
+export const categoryPluralNames = {
+  musik: 'cat_music_plural',
+  sport: 'cat_sport_plural',
+  noje: 'cat_entertainment_plural',
+  temadag: 'cat_theme_day_plural',
+  arsdag: 'cat_anniversary_plural',
+  ovrigt: 'cat_other_plural',
+} as const satisfies Record<CategoryKey, string>;

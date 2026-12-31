@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
@@ -18,13 +18,15 @@ import { useDates } from '@/i18n/useDates';
 import { layout } from '@/theme/layout';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '@/ui/AppText';
+import { LoadError } from '@/ui/LoadError';
 import { OfflineBanner } from '@/ui/OfflineBanner';
 import { ScreenHeader } from '@/ui/ScreenHeader';
+import { useBannerReveal } from '@/ui/useBannerReveal';
 import { useReducedMotion } from '@/ui/useReducedMotion';
 
 import { EmptyDays } from './EmptyDays';
 import { toListItems, type ListItem } from './listItems';
-import { LoadError, LoadMoreError } from './LoadError';
+import { LoadMoreError } from './LoadMoreError';
 import { Skeleton, SkeletonRow } from './Skeleton';
 
 const titles = { today: 'title_today', ongoing: 'title_ongoing', next: 'title_next' } as const;
@@ -82,25 +84,14 @@ export const UpcomingScreen = () => {
     setRefreshing(false);
   };
 
-  // Rows on screen stay in place when something appears above them, which would hide the banner from
-  // someone at the top of the list. They see it, unless they have opened a row.
-  const offset = useRef(0);
-  const revealBanner = useRef(false);
-  useLayoutEffect(() => {
-    revealBanner.current = updateFailed && offset.current <= 0;
-  }, [updateFailed]);
-  const showBanner = () => {
-    if (!revealBanner.current) return;
-    revealBanner.current = false;
-    if (openIds.size === 0) list.current?.scrollToOffset({ offset: 0, animated: false });
-  };
+  const banner = useBannerReveal(list, updateFailed, openIds.size === 0);
 
   // A saved list where every event has ended is the same as no saved list.
   if (!events || (items.length === 0 && (onlySaved || updateFailed))) {
     return (
       <>
         <ScreenHeader title={t('nav_upcoming')} />
-        {updateFailed && !isFetching ? <LoadError onRetry={refetch} /> : <Skeleton />}
+        {updateFailed && !isFetching ? <LoadError title={t('error_events')} onRetry={refetch} /> : <Skeleton />}
       </>
     );
   }
@@ -172,9 +163,7 @@ export const UpcomingScreen = () => {
         onViewableItemsChanged={onViewableItemsChanged}
         // Keeps the rows on screen in place when new data changes what is above them.
         maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
-        onScroll={({ nativeEvent }) => {
-          offset.current = nativeEvent.contentOffset.y;
-        }}
+        onScroll={banner.onScroll}
         onEndReached={loadMore}
         onEndReachedThreshold={400 / height}
         refreshControl={
@@ -187,7 +176,7 @@ export const UpcomingScreen = () => {
           />
         }
         ListHeaderComponent={
-          <View onLayout={showBanner}>
+          <View onLayout={banner.onLayout}>
             {updateFailed && <OfflineBanner onRetry={refetch} busy={isFetching} />}
           </View>
         }

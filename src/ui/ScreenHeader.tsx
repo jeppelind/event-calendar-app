@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,20 +11,35 @@ import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 import { ScreenTitle } from './ScreenTitle';
 
+/** The gear to Inställningar, and what a view in the bottom menu has before it. */
+export const HeaderBar = ({ children }: { children: ReactNode }) => {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { top } = useSafeAreaInsets();
+  return (
+    <View style={[styles.header, { paddingTop: top }]}>
+      {children}
+      <IconButton
+        icon="settings"
+        size={25}
+        strokeWidth={1.8}
+        label={t('settings')}
+        onPress={() => router.push('/settings')}
+      />
+    </View>
+  );
+};
+
 type Props = {
   title: string;
   /** A button beside the gear. */
   action?: { label: string; onPress: () => void };
 };
 
-/** The header of a view in the bottom menu: its title, and the gear to Inställningar. */
 export const ScreenHeader = ({ title, action }: Props) => {
   const { colors } = useTheme();
-  const { t } = useTranslation();
-  const router = useRouter();
-  const { top } = useSafeAreaInsets();
   return (
-    <View style={[styles.header, { paddingTop: top }]}>
+    <HeaderBar>
       <ScreenTitle style={styles.title}>{title}</ScreenTitle>
       {action && (
         <Pressable
@@ -36,14 +52,7 @@ export const ScreenHeader = ({ title, action }: Props) => {
           </AppText>
         </Pressable>
       )}
-      <IconButton
-        icon="settings"
-        size={25}
-        strokeWidth={1.8}
-        label={t('settings')}
-        onPress={() => router.push('/settings')}
-      />
-    </View>
+    </HeaderBar>
   );
 };
 
